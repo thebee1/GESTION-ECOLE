@@ -2,8 +2,8 @@
   "use strict";
 
   const config = Object.freeze({
-    url: "https://dhetrhyxwszkwjvoiren.supabase.co",
-    publishableKey: "sb_publishable_JWQvrskllJbPgcULe_YE2w_VEJgz57a"
+    url: "https://ysxuxcnmhwqpsrljiexs.supabase.co",
+    publishableKey: "sb_publishable_xRpdmRtQ5QD4x2r8d8nEcA_BZ2lwhbG"
   });
 
   window.SUPABASE_CONFIG = config;
@@ -22,5 +22,11 @@
     return;
   }
 
-  window.supabaseClient = window.supabase.createClient(config.url, config.publishableKey);
+  window.supabaseClient = window.supabase.createClient(config.url, config.publishableKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
 })();
