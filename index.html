@@ -701,6 +701,7 @@ td strong{color:var(--green-950)}
             <span class="eyebrow" style="color:var(--orange)">${acceptingInvite ? "Invitation de l’établissement" : creatingAdmin ? "Première configuration" : "Accès réservé à l’équipe"}</span>
             <h2>${acceptingInvite ? "Activer votre compte" : creatingAdmin ? "Créer le compte administrateur" : "Bienvenue dans Gestion"}</h2>
             <p>${acceptingInvite ? "Choisissez le mot de passe de votre compte." : creatingAdmin ? "Créez le compte avec l’adresse administrateur autorisée dans Supabase." : "Connectez-vous avec votre adresse et votre mot de passe."}</p>
+            <p class="form-error" role="alert" aria-live="assertive" tabindex="-1" hidden></p>
             ${acceptingInvite ? `
               <div class="field"><label for="invite-email">Adresse e-mail de l’invitation</label><input id="invite-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
               <div class="field"><label for="invite-password">Créer un mot de passe (8 caractères minimum)</label><input id="invite-password" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
@@ -721,7 +722,6 @@ td strong{color:var(--green-950)}
               <button class="btn btn-soft btn-block" type="button" data-action="admin-signup">Créer le compte administrateur</button>
             `}
             <p class="auth-footnote">Les sessions sont gardées en mémoire uniquement : une actualisation de la page nécessitera une nouvelle connexion.</p>
-            <p class="form-error" role="alert" hidden></p>
           </form>
         </section>
       </div>`;
@@ -1040,14 +1040,32 @@ td strong{color:var(--green-950)}
     const notice = form.querySelector(".form-error");
     if (notice) {
       notice.textContent = message;
+      notice.className = "notice form-error";
+      notice.setAttribute("role", "alert");
       notice.hidden = false;
+      notice.tabIndex = -1;
+      notice.focus();
+      notice.scrollIntoView({ block: "nearest" });
       return;
     }
     const element = document.createElement("p");
     element.className = "notice form-error";
     element.setAttribute("role", "alert");
+    element.tabIndex = -1;
     element.textContent = message;
     form.prepend(element);
+    element.focus();
+    element.scrollIntoView({ block: "nearest" });
+  }
+
+  function setFormStatus(form, message) {
+    const status = form.querySelector(".form-error");
+    if (!status) return;
+    status.textContent = message;
+    status.className = "notice form-error";
+    status.setAttribute("role", "status");
+    status.hidden = false;
+    status.scrollIntoView({ block: "nearest" });
   }
 
   async function handleSubmit(event) {
@@ -1060,12 +1078,32 @@ td strong{color:var(--green-950)}
     }
     const kind = form.dataset.form;
     let directWrite = false;
+    let loginClient = null;
+    let loginAuthenticated = false;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton?.textContent || "";
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+      if (kind === "login") {
+        submitButton.textContent = "Connexion en cours…";
+        setFormStatus(form, "Connexion à Supabase en cours…");
+      }
+    }
     try {
       if (kind === "login") {
         const client = requireSupabaseClient();
+        loginClient = client;
         const email = fieldValue(form, "email").toLowerCase();
         const { data, error } = await client.auth.signInWithPassword({ email, password: fieldValue(form, "password") });
-        if (error) throw new Error("Adresse e-mail ou mot de passe incorrect.");
+        if (error) {
+          if (error.code === "invalid_credentials") {
+            throw new Error("Adresse e-mail ou mot de passe incorrect.");
+          }
+          throw error;
+        }
+        if (!data.user) throw new Error("Supabase n’a retourné aucun compte après la connexion.");
+        loginAuthenticated = true;
         const profile = await supabaseData(client.from("profiles")
           .select("id,full_name,role,is_active")
           .eq("id", data.user.id)
@@ -1322,9 +1360,23 @@ td strong{color:var(--green-950)}
         saveAndRender("Les paramètres ont été enregistrés.");
       }
     } catch (error) {
+      if (loginAuthenticated && loginClient) {
+        user = null;
+        try {
+          const { error: signOutError } = await loginClient.auth.signOut();
+          if (signOutError) console.error("Échec de nettoyage de la session après une connexion incomplète", signOutError);
+        } catch (signOutError) {
+          console.error("Échec de nettoyage de la session après une connexion incomplète", signOutError);
+        }
+      }
       setError(form, readableError(error, "Une erreur empêche d’enregistrer cette action."));
     } finally {
       if (directWrite) remoteWritePending = false;
+      if (submitButton && submitButton.isConnected) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.textContent = originalButtonText;
+      }
     }
   }
 
