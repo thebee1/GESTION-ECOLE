@@ -469,7 +469,7 @@ td strong{color:var(--green-950)}
 
   const remoteCollections = [
     ["gestionComptes", "profiles", item => ({
-      id: item.id, full_name: item.nom, email: item.email, role: item.role, is_active: item.actif !== false
+      id: item.id, full_name: item.nom, role: item.role, is_active: item.actif !== false
     })],
     ["classes", "school_classes", item => ({
       id: item.id,
@@ -1067,7 +1067,7 @@ td strong{color:var(--green-950)}
         const { data, error } = await client.auth.signInWithPassword({ email, password: fieldValue(form, "password") });
         if (error) throw new Error("Adresse e-mail ou mot de passe incorrect.");
         const profile = await supabaseData(client.from("profiles")
-          .select("id,full_name,email,role,is_active")
+          .select("id,full_name,role,is_active")
           .eq("id", data.user.id)
           .maybeSingle());
         if (!profile || profile.is_active === false) {
@@ -1109,12 +1109,12 @@ td strong{color:var(--green-950)}
           return;
         }
         const profile = await supabaseData(client.from("profiles")
-          .select("id,full_name,email,role,is_active")
+          .select("id,full_name,role,is_active")
           .eq("id", data.user.id)
           .maybeSingle());
         if (!profile || profile.role !== "direction" || profile.is_active === false) {
           await client.auth.signOut();
-          throw new Error("Le compte administrateur n’a pas été activé. Vérifiez le code de première configuration.");
+          throw new Error("Le compte administrateur n’a pas été activé. Vérifiez l’adresse autorisée dans Supabase.");
         }
         user = {
           id: profile.id, nom: profile.full_name, email: profile.email || data.user.email,
@@ -1154,7 +1154,7 @@ td strong{color:var(--green-950)}
           return;
         }
         const profile = await supabaseData(client.from("profiles")
-          .select("id,full_name,email,role,is_active")
+          .select("id,full_name,role,is_active")
           .eq("id", data.user.id)
           .maybeSingle());
         if (!profile || profile.is_active === false) {
@@ -1495,7 +1495,7 @@ td strong{color:var(--green-950)}
         return;
       }
       const profile = await supabaseData(client.from("profiles")
-        .select("id,full_name,email,role,is_active")
+        .select("id,full_name,role,is_active")
         .eq("id", data.session.user.id)
         .maybeSingle());
       if (!profile || profile.is_active === false) {
