@@ -1,1342 +1,1010 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Groupe Scolaire Les Étoiles — Abidjan</title>
-<meta name="description" content="Groupe Scolaire Les Étoiles à Abidjan : excellence, discipline, réussite. Préinscription en ligne, espace élève, actualités." />
-<meta name="theme-color" content="#126b45" />
-<meta property="og:title" content="Groupe Scolaire Les Étoiles" />
-<meta property="og:description" content="École d'excellence à Abidjan. Préinscription, résultats, espace élève." />
-<style>
-/* ===================== DESIGN SYSTEM ===================== */
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b45">
+  <meta name="description" content="Portail de gestion scolaire du Groupe Scolaire Les Étoiles.">
+  <title>Gestion scolaire — Les Étoiles</title>
+  <style>
 :root{
-  --bleu:#0b1f4b; --bleu-2:#132f6b; --bleu-3:#1e4bb8;
-  --or:#d4a017; --or-2:#f2c14e;
-  --blanc:#ffffff; --gris:#f5f7fb; --gris-2:#e8edf7;
-  --texte:#0f172a; --texte-2:#475569; --bord:#dbe3f0;
-  --ok:#16a34a; --err:#dc2626; --warn:#d97706;
-  --radius:14px; --shadow:0 10px 30px rgba(11,31,75,.08);
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+  --green-950:#103b2a;--green-900:#145438;--green-800:#126b45;--green-700:#198754;
+  --green-100:#eaf4ed;--green-50:#f4f8f5;--orange:#ed8b23;--orange-light:#fff3e4;
+  --ink:#1d2b22;--muted:#738078;--border:#e3ebe5;--white:#fff;
+  --shadow:0 14px 40px rgba(21,61,39,.08);--radius:18px;
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);background:var(--green-50);font-synthesis:none;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--texte);background:var(--blanc);line-height:1.6;font-size:16px}
-img{max-width:100%;display:block}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-input,select,textarea{font-family:inherit;font-size:1rem}
-.container{width:100%;max-width:none;padding-inline:clamp(1rem,4vw,4rem);margin:0 auto}
-
-/* ===================== NAV ===================== */
-header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem clamp(1rem,4vw,4rem)}
-.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--bleu)}
-.logo .mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--bleu),var(--bleu-3));display:grid;place-items:center;color:var(--or-2);font-size:1.2rem}
-.logo small{display:block;font-weight:500;color:var(--texte-2);font-size:.72rem}
-.menu{display:flex;gap:1.2rem;align-items:center}
-.menu a{font-size:.92rem;color:var(--texte-2);font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:.2s}
-.menu a:hover,.menu a.active{color:var(--bleu);border-color:var(--or)}
-.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.1rem;border-radius:999px;font-weight:600;font-size:.9rem;transition:.2s}
-.btn-primary{background:var(--bleu);color:#fff}
-.btn-primary:hover{background:var(--bleu-3);transform:translateY(-1px)}
-.btn-gold{background:var(--or);color:var(--bleu)}
-.btn-gold:hover{background:var(--or-2)}
-.btn-ghost{border:1px solid var(--bord);color:var(--bleu);background:#fff}
-.btn-ghost:hover{border-color:var(--bleu)}
-.burger{display:none;font-size:1.5rem;color:var(--bleu)}
-@media(max-width:900px){
-  .menu{position:fixed;inset:64px 0 auto 0;background:#fff;flex-direction:column;padding:1rem;gap:.5rem;border-bottom:1px solid var(--bord);transform:translateY(-140%);transition:.3s;box-shadow:var(--shadow)}
-  .menu.open{transform:translateY(0)}
-  .menu a{width:100%;padding:.7rem}
-  .burger{display:block}
-  .menu .btn{width:100%;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ed8b2390;outline-offset:2px}
+.app-shell{min-height:100vh}
+.loading-card{width:min(420px,90%);margin:18vh auto;padding:2rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);text-align:center;box-shadow:var(--shadow)}
+.auth-wrap{min-height:100vh;display:grid;grid-template-columns:minmax(300px,.95fr) minmax(360px,1.05fr);background:#fff}
+.auth-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding:clamp(2rem,5vw,4.6rem);color:#fff;background:linear-gradient(150deg,rgba(10,57,37,.35),rgba(10,57,37,.9)),url("eleves-classe.jpg") center/cover}
+.auth-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,38,25,.46),transparent 65%);pointer-events:none}
+.auth-visual>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:.8rem;font-weight:800;letter-spacing:-.02em}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--orange);color:#fff;font-size:1.25rem}
+.brand small{display:block;margin-top:.15rem;color:#dceae0;font-size:.75rem;font-weight:500;letter-spacing:0}
+.auth-copy{max-width:520px}
+.auth-kicker,.eyebrow{color:#ffd395;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800}
+.auth-copy h1{max-width:490px;margin:.8rem 0 1rem;font-size:clamp(2.3rem,5vw,4rem);line-height:1.04;letter-spacing:-.055em}
+.auth-copy p{max-width:440px;color:#e0eee5;line-height:1.75}
+.auth-checks{display:grid;gap:.6rem;margin-top:1.7rem;font-size:.9rem}
+.auth-checks span::before{content:"\2713";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:.55rem;border-radius:50%;background:#ffffff22;color:#ffd395}
+.auth-foot{color:#e0eee5;font-size:.75rem;line-height:1.6}
+.auth-panel{display:grid;place-items:center;padding:2.5rem}
+.auth-form{width:min(440px,100%)}
+.auth-form h2{margin:.6rem 0 .4rem;color:var(--green-950);font-size:2rem;letter-spacing:-.04em}
+.auth-form>p{margin:0 0 1.7rem;color:var(--muted);line-height:1.6}
+.notice{margin:0 0 1.2rem;padding:.9rem 1rem;border:1px solid #f2d39e;border-radius:12px;background:#fff8ed;color:#77450f;font-size:.82rem;line-height:1.55}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.field{display:grid;gap:.38rem;margin-bottom:1rem}
+.field label{color:#34463a;font-size:.82rem;font-weight:700}
+.field input,.field select,.field textarea,.toolbar-search{width:100%;padding:.78rem .85rem;border:1px solid #dbe5dd;border-radius:11px;background:#fff;color:var(--ink);transition:border .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar-search:focus{outline:0;border-color:var(--green-700);box-shadow:0 0 0 3px #19875418}
+.field textarea{min-height:86px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.67rem 1rem;border:1px solid transparent;border-radius:11px;font-size:.86rem;font-weight:750;transition:transform .18s,background .18s,border .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green-800);color:#fff}
+.btn-primary:hover{background:var(--green-900)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-soft{border-color:var(--border);background:#fff;color:var(--green-900)}
+.btn-soft:hover{border-color:#b9d3c1;background:var(--green-50)}
+.btn-danger{border-color:#f0d1cb;background:#fff7f5;color:#a53c2a}
+.btn-block{width:100%}
+.auth-footnote{margin-top:1rem;color:var(--muted);font-size:.78rem;line-height:1.55}
+.app-layout{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.3rem .9rem;background:var(--green-950);color:#e9f4ec}
+.sidebar .brand{padding:.3rem .55rem 1.4rem}
+.sidebar .brand-mark{background:#ffffff18}
+.side-label{padding:.9rem .65rem .45rem;color:#91b5a0;font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.side-nav{display:grid;gap:.2rem;overflow:auto}
+.nav-item{display:flex;align-items:center;gap:.7rem;width:100%;padding:.68rem .75rem;border:0;border-radius:11px;background:transparent;color:#c3d7ca;text-align:left;font-size:.84rem;font-weight:650}
+.nav-item:hover{background:#ffffff10;color:#fff}
+.nav-item.active{background:#fff;color:var(--green-900);box-shadow:0 5px 15px #092b1b55}
+.nav-icon{width:22px;text-align:center;font-size:1rem}
+.sidebar-bottom{margin-top:auto;padding:.8rem .45rem .2rem}
+.profile-mini{display:flex;align-items:center;gap:.65rem;padding:.75rem .35rem;border-top:1px solid #ffffff20}
+.avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:13px;background:#ffffff18;color:#ffd395;font-weight:800}
+.profile-mini strong{display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
+.profile-mini small{color:#a9c5b3;font-size:.7rem}
+.logout-btn{width:100%;justify-content:flex-start;color:#d2e2d7}
+.workspace{min-width:0}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem clamp(1rem,3vw,2.5rem);border-bottom:1px solid var(--border);background:#ffffffed;backdrop-filter:blur(12px)}
+.topbar-left{display:flex;align-items:center;gap:.8rem;min-width:0}
+.topbar h1{margin:0;color:var(--green-950);font-size:1.2rem;letter-spacing:-.025em}
+.topbar p{margin:.12rem 0 0;color:var(--muted);font-size:.76rem}
+.topbar-right{display:flex;align-items:center;gap:.55rem}
+.demo-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.48rem .68rem;border:1px solid #f3d5ae;border-radius:999px;background:#fff9f0;color:#915310;font-size:.69rem;font-weight:800;white-space:nowrap}
+.mobile-menu{display:none}
+.content{width:min(1480px,100%);margin:0 auto;padding:clamp(1rem,3vw,2.4rem)}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.35rem}
+.page-heading h2{margin:0;color:var(--green-950);font-size:1.65rem;letter-spacing:-.04em}
+.page-heading p{margin:.3rem 0 0;color:var(--muted);font-size:.87rem}
+.welcome-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:210px;margin-bottom:1.3rem;padding:clamp(1.4rem,3vw,2.4rem);border-radius:22px;color:#fff;background:linear-gradient(100deg,#104d34ee,#146c47cc),url("eleve-lecture.jpg") center 43%/cover}
+.welcome-banner h2{max-width:570px;margin:.45rem 0;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
+.welcome-banner p{max-width:540px;margin:.5rem 0 0;color:#e2efe7;font-size:.88rem}
+.welcome-banner .btn{flex:none}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:1.3rem}
+.stat-card,.panel{border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:0 5px 20px rgba(22,60,39,.035)}
+.stat-card{padding:1.15rem}
+.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.75rem;font-weight:700}
+.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--green-100);color:var(--green-800);font-size:1.1rem}
+.stat-value{margin:.7rem 0 .15rem;color:var(--green-950);font-size:1.8rem;font-weight:850;letter-spacing:-.04em}
+.stat-foot{color:var(--muted);font-size:.72rem}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:1rem}
+.panel{min-width:0;padding:1.2rem}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1rem}
+.panel-heading h3{margin:0;color:var(--green-950);font-size:.98rem}
+.panel-heading p{margin:.25rem 0 0;color:var(--muted);font-size:.75rem}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.quick-action{display:flex;align-items:center;gap:.65rem;padding:.8rem;border:1px solid var(--border);border-radius:13px;background:#fff;text-align:left;color:var(--green-950);font-weight:700;font-size:.79rem}
+.quick-action:hover{border-color:#b9d3c1;background:var(--green-50)}
+.quick-action span:first-child{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--green-100);font-size:1rem}
+.data-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
+.toolbar-search{width:min(300px,100%);padding:.65rem .8rem;font-size:.82rem}
+.table-wrap{width:100%;overflow:auto;border:1px solid var(--border);border-radius:13px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.81rem}
+th,td{padding:.75rem .8rem;border-bottom:1px solid #edf1ee;vertical-align:middle}
+th{background:#f8faf8;color:#6c7a70;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+td{color:#3b4b40}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfdfb}
+td strong{color:var(--green-950)}
+.table-actions{display:flex;gap:.4rem;white-space:nowrap}
+.icon-btn{display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--green-800)}
+.icon-btn:hover{background:var(--green-50)}
+.icon-btn.delete{color:#ae4d3b}
+.badge{display:inline-flex;padding:.25rem .52rem;border-radius:999px;background:var(--green-100);color:var(--green-800);font-size:.68rem;font-weight:800;white-space:nowrap}
+.badge.orange{background:var(--orange-light);color:#a75c0e}
+.badge.gray{background:#f0f2f0;color:#637168}
+.empty-state{padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.85rem}
+.form-panel{margin-bottom:1rem}
+.form-panel form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:0 .8rem}
+.form-panel .field{margin-bottom:.8rem}
+.form-panel .field.full{grid-column:1/-1}
+.form-panel button{margin-bottom:.8rem}
+.inline-form{display:flex;align-items:flex-end;gap:.7rem;flex-wrap:wrap}
+.inline-form .field{flex:1;min-width:170px;margin:0}
+.timeline{display:grid;gap:.75rem}
+.timeline-item{display:flex;gap:.75rem;padding:.85rem;border:1px solid var(--border);border-radius:12px}
+.timeline-dot{width:9px;height:9px;flex:none;margin-top:.3rem;border-radius:50%;background:var(--orange)}
+.timeline-item strong{display:block;color:var(--green-950);font-size:.82rem}
+.timeline-item small{display:block;margin-top:.2rem;color:var(--muted);font-size:.75rem}
+.warning-banner{margin-bottom:1rem;padding:.85rem 1rem;border:1px solid #f2d39e;border-radius:12px;background:#fff8ed;color:#77450f;font-size:.79rem;line-height:1.5}
+.inline-message{display:none;margin:.7rem 0;padding:.7rem .8rem;border-radius:10px;font-size:.8rem}
+.inline-message.show{display:block;background:#eaf5ed;color:#1c6339}
+.inline-message.error{display:block;background:#fff0ee;color:#9a392a}
+.file-input{max-width:260px;padding:.65rem;border:1px solid var(--border);border-radius:10px;background:#fff}
+.setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem 0;border-bottom:1px solid #edf1ee}
+.list-item:last-child{border-bottom:0}
+.amount-positive{color:var(--green-800);font-weight:800}
+.amount-negative{color:#aa4938;font-weight:800}
+.toast{position:fixed;right:20px;bottom:20px;z-index:30;max-width:min(440px,calc(100vw - 40px));padding:.85rem 1rem;border-radius:12px;background:#173d2b;color:#fff;box-shadow:0 14px 35px #14352244;font-size:.83rem;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){
+  .app-layout{grid-template-columns:220px minmax(0,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-panel form{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* ===================== HERO ===================== */
-.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(212,160,23,.18),transparent),linear-gradient(160deg,var(--bleu),var(--bleu-2));color:#fff;padding:4.5rem 0 5rem;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.25),transparent 70%)}
-.hero h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;max-width:760px;font-weight:800}
-.hero h1 span{color:var(--or-2)}
-.hero p{margin-top:1rem;max-width:620px;color:#c9d6f5;font-size:1.05rem}
-.hero .actions{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:.35rem .8rem;border-radius:999px;font-size:.8rem;color:var(--or-2);margin-bottom:1.2rem}
-
-/* ===================== STATS ===================== */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-2.5rem;position:relative;z-index:2}
-.stat{background:#fff;border:1px solid var(--bord);border-radius:var(--radius);padding:1.3rem;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:1.8rem;color:var(--bleu);font-weight:800}
-.stat span{font-size:.85rem;color:var(--texte-2)}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-/* ===================== SECTIONS ===================== */
-section{padding:4.5rem 0}
-.section-head{text-align:center;max-width:680px;margin:0 auto 2.5rem}
-.section-head .kicker{color:var(--or);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-.section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--bleu);margin-top:.4rem;font-weight:800}
-.section-head p{color:var(--texte-2);margin-top:.7rem}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
-@media(max-width:800px){.grid-3,.grid-2{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--bord);border-radius:var(--radius);padding:1.4rem;transition:.25s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d3ea}
-.card .ico{width:46px;height:46px;border-radius:12px;background:var(--gris-2);display:grid;place-items:center;font-size:1.3rem;margin-bottom:.8rem}
-.card h3{color:var(--bleu);font-size:1.05rem;margin-bottom:.4rem}
-.card p{color:var(--texte-2);font-size:.92rem}
-.tag{display:inline-block;background:var(--gris-2);color:var(--bleu);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;margin-bottom:.5rem}
-
-/* ===================== ACTUALITÉS ===================== */
-.news .card{display:flex;flex-direction:column}
-.news .date{font-size:.78rem;color:var(--or);font-weight:700}
-.news h3{margin-top:.3rem}
-.news .more{margin-top:auto;padding-top:.8rem;color:var(--bleu-3);font-weight:600;font-size:.88rem}
-.news button.more{text-align:left}
-
-/* ===================== GALERIE ===================== */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
-.gallery figure{position:relative;aspect-ratio:1.12;border-radius:16px;overflow:hidden;background:var(--gris-2);box-shadow:0 8px 25px rgba(18,60,35,.1)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.gallery figure:hover img{transform:scale(1.06)}
-.gallery figcaption{position:absolute;inset:auto 0 0;padding:2.5rem 1rem .9rem;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(8,40,25,.78))}
-@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
-
-/* ===================== FORMULAIRES ===================== */
-.form{display:grid;gap:.9rem;max-width:640px;margin:0 auto}
-.field{display:flex;flex-direction:column;gap:.3rem}
-.field label{font-size:.85rem;font-weight:600;color:var(--texte-2)}
-.field input,.field select,.field textarea{padding:.7rem .9rem;border:1px solid var(--bord);border-radius:10px;background:#fff;transition:.2s}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--bleu-3);box-shadow:0 0 0 3px rgba(30,75,184,.12)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-.msg{padding:.7rem 1rem;border-radius:10px;font-size:.9rem;display:none}
-.msg.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
-.msg.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
-
-/* ===================== FOOTER ===================== */
-footer{background:var(--bleu);color:#c9d6f5;padding:3rem 0 1.5rem;margin-top:2rem}
-footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
-footer h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
-footer a{display:block;padding:.2rem 0;font-size:.88rem;color:#c9d6f5}
-footer a:hover{color:var(--or-2)}
-footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;text-align:center;font-size:.8rem}
-@media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}}
-
-/* ===================== MODAL / ESPACE ÉLÈVE ===================== */
-.overlay{position:fixed;inset:0;background:rgba(11,31,75,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem}
-.overlay.show{display:flex}
-.modal{background:#fff;border-radius:18px;width:min(960px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s ease}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--bord);position:sticky;top:0;background:#fff;z-index:2}
-.modal-head h3{color:var(--bleu);font-size:1.1rem}
-.modal-body{padding:1.4rem}
-.close{font-size:1.5rem;color:var(--texte-2);line-height:1}
-.close:hover{color:var(--err)}
-
-/* Espace élève */
-.student-grid{display:grid;grid-template-columns:240px 1fr;gap:1.2rem}
-@media(max-width:760px){.student-grid{grid-template-columns:1fr}}
-.side{background:var(--gris);border-radius:14px;padding:1rem}
-.side .who{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--bleu),var(--bleu-3));display:grid;place-items:center;color:var(--or-2);font-weight:800}
-.side nav a{display:block;padding:.55rem .7rem;border-radius:8px;font-size:.9rem;color:var(--texte-2);font-weight:500}
-.side nav a.active,.side nav a:hover{background:#fff;color:var(--bleu);box-shadow:0 2px 8px rgba(11,31,75,.06)}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
-.kpi .box{background:var(--gris);border-radius:12px;padding:.9rem;text-align:center}
-.kpi .box b{display:block;font-size:1.4rem;color:var(--bleu)}
-.kpi .box span{font-size:.78rem;color:var(--texte-2)}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:.6rem .5rem;text-align:left;border-bottom:1px solid var(--bord)}
-th{color:var(--texte-2);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-td b{color:var(--bleu)}
-.mention{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.72rem;font-weight:700}
-.m-tb{background:#dcfce7;color:#166534}
-.m-b{background:#dbeafe;color:#1e40af}
-.m-ab{background:#fef3c7;color:#92400e}
-.m-p{background:#f1f5f9;color:#334155}
-.m-i{background:#fee2e2;color:#991b1b}
-
-/* Admin */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;border-bottom:1px solid var(--bord);padding-bottom:.5rem}
-.tabs button{padding:.5rem .9rem;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--texte-2)}
-.tabs button.active{background:var(--bleu);color:#fff}
-.panel{display:none}
-.panel.active{display:block}
-.list{display:grid;gap:.6rem}
-.list .item{display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:var(--gris);padding:.7rem .9rem;border-radius:10px}
-.list .item small{color:var(--texte-2)}
-.badge-ok{background:#dcfce7;color:#166534;padding:.15rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600}
-.badge-warn{background:#fef3c7;color:#92400e;padding:.15rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600}
-.inline{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-.inline input,.inline select{padding:.5rem .7rem;border:1px solid var(--bord);border-radius:8px;font-size:.88rem}
-.mini{font-size:.78rem;color:var(--texte-2)}
-.teacher-shell{display:grid;gap:1rem}
-.teacher-topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.teacher-topbar p{color:var(--texte-2);font-size:.9rem}
-.teacher-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
-.teacher-controls .field{min-width:0}
-.teacher-student-list{display:grid;gap:.65rem}
-.teacher-student-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:.8rem;padding:.8rem;border:1px solid var(--bord);border-radius:12px;background:#fff}
-.teacher-grade-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem}
-.teacher-grade-form input{width:100%;min-width:0;padding:.5rem .6rem;border:1px solid var(--bord);border-radius:8px}
-.teacher-grade-form button{white-space:nowrap}
-.teacher-history{display:block;margin-top:.25rem;color:var(--texte-2);font-size:.78rem}
-.teacher-notice{padding:.7rem .9rem;border-radius:10px;font-size:.88rem}
-.teacher-notice.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
-.teacher-notice.err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
-.whatsapp{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 10px 25px rgba(37,211,102,.4);z-index:40;transition:.2s}
-.whatsapp:hover{transform:scale(1.07)}
-@media print{header.top,footer,.whatsapp,.modal-head .close{display:none!important}.overlay{position:static;background:#fff}.modal{box-shadow:none}}
-
-/* ===================== IDENTITÉ VISUELLE & FINITIONS ===================== */
-:root{
-  --bleu:#126b45; --bleu-2:#0d5437; --bleu-3:#198754;
-  --or:#ed8b23; --or-2:#ffb34d;
-  --gris:#f4f8f5; --gris-2:#e6f0e9; --texte:#17251d; --texte-2:#5e6f63;
-  --bord:#dce8df; --shadow:0 14px 40px rgba(18,107,69,.10);
-}
-body{background:#fff}
-header.top{background:rgba(255,255,255,.94);border-color:rgba(18,107,69,.1);box-shadow:0 8px 24px rgba(15,65,40,.055)}
-.logo{color:var(--bleu-2)}
-.logo .mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--bleu),var(--bleu-3));color:#fff;box-shadow:0 7px 18px rgba(18,107,69,.22)}
-.menu{gap:clamp(.55rem,1.05vw,1.1rem)}
-.menu a{font-size:.9rem}
-.menu a:hover,.menu a.active{color:var(--bleu);border-color:var(--or)}
-.btn{box-shadow:0 4px 12px rgba(19,46,28,.06)}
-.btn-primary{background:var(--bleu);color:#fff}
-.btn-primary:hover{background:var(--bleu-2)}
-.btn-gold{background:var(--or);color:#fff}
-.btn-gold:hover{background:#d87812}
-.btn-ghost{color:var(--bleu);border-color:var(--bord)}
-.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(430px,62vh,640px);overflow:hidden;background:#0b5134;padding:4.5rem 0 5rem}
-.hero-background{position:absolute;z-index:0;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 44%}
-.hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(110deg,rgba(4,37,25,.84),rgba(7,66,43,.66) 54%,rgba(5,43,29,.78))}
-.hero::after{display:none}
-.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:center;gap:clamp(2.5rem,5vw,5rem);text-align:left}
-.hero-copy{display:flex;flex-direction:column;align-items:flex-start;width:min(100%,880px)}
-.hero h1{font-size:clamp(2.25rem,5vw,4.15rem);line-height:1.08;letter-spacing:-.045em;max-width:900px;color:#fff}
-.hero h1 span{color:#ffd08b}
-.hero p{max-width:720px;margin-inline:0;color:rgba(255,255,255,.9);font-size:1.08rem}
-.hero .actions{justify-content:flex-start}
-.hero .actions .btn{padding:.85rem 1.25rem}
-.hero .actions .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
-.hero .actions .btn-ghost:hover{background:rgba(255,255,255,.12)}
-.badge{color:#ffe0ad;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
-.hero-success-card{justify-self:end;width:min(100%,370px);padding:1.4rem;border:1px solid rgba(255,255,255,.76);border-radius:24px;background:rgba(255,255,255,.96);color:#17251d;box-shadow:0 24px 65px rgba(0,0,0,.24);backdrop-filter:blur(8px)}
-.hero-success-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;color:#126b45;font-size:.76rem;font-weight:800;letter-spacing:.04em}
-.hero-success-star{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:#e7f3ea;font-size:1.35rem}
-.hero-success-card h2{margin:1rem 0 .4rem;color:#0d5437;font-size:1.4rem;line-height:1.25}
-.hero-success-card p{max-width:none;margin:0;color:#5e6f63;font-size:.9rem;line-height:1.5}
-.hero-success-score{display:flex;align-items:center;gap:.85rem;margin-top:1rem;padding:.8rem;border-radius:14px;background:#f1f7f2}
-.hero-success-score strong{color:#126b45;font-size:2rem;line-height:1}
-.hero-success-score span{color:#5e6f63;font-size:.78rem}
-.hero-success-score b{color:#2d4937}
-.hero-success-progress{height:7px;margin-top:.7rem;overflow:hidden;border-radius:8px;background:#e2ece4}
-.hero-success-progress span{display:block;width:98%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#126b45,#57b782)}
-.stats{margin-top:-2.8rem;gap:.8rem}
-.stat{border-color:rgba(18,107,69,.1);border-radius:19px;box-shadow:0 12px 35px rgba(15,65,40,.09);padding:1.4rem .8rem;transition:transform .22s,box-shadow .22s}
-.stat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,65,40,.14)}
-.stat b{color:var(--bleu);font-size:2rem}
-section{padding:5rem 0}
-.section-head .kicker{color:#d97917}
-.section-head h2{color:var(--bleu-2);letter-spacing:-.025em}
-.card{border-color:rgba(18,107,69,.11);border-radius:18px;box-shadow:0 4px 18px rgba(18,60,35,.035)}
-.card .ico{background:#eaf4ec;color:var(--bleu)}
-.card h3{color:var(--bleu-2)}
-.tag{background:#e9f4ec;color:var(--bleu)}
-.gallery figure{border-radius:18px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--bleu-3);box-shadow:0 0 0 3px rgba(25,135,84,.13)}
-footer{background:#0b3f2b;color:#d4e6d9}
-footer a{color:#d4e6d9}
-footer a:hover{color:#ffc174}
-.whatsapp{box-shadow:0 10px 25px rgba(37,211,102,.28)}
-
-/* Connexion */
-.modal:has(.login-layout){width:min(860px,100%);overflow:hidden}
-.modal:has(.login-layout) .modal-head{display:none}
-.modal:has(.login-layout) .modal-body{padding:0}
-.login-layout{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;min-height:520px}
-.login-close{position:absolute;z-index:5;top:.8rem;right:.8rem;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f0f6f1;color:var(--bleu-2);font-size:1.35rem}
-.login-close:hover{background:#e3efe5}
-.login-aside{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:2rem;color:#fff;background:linear-gradient(150deg,#0b5134,#178451)}
-.login-aside::after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-140px;bottom:-140px;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 28px rgba(255,255,255,.045),0 0 0 58px rgba(255,255,255,.035)}
-.login-brand{display:flex;align-items:center;gap:.65rem;font-weight:800;line-height:1.25}
-.login-brand .mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.15);font-size:1.2rem}
-.login-brand small{display:block;margin-top:.2rem;color:rgba(255,255,255,.72);font-size:.72rem;font-weight:500}
-.login-welcome{position:relative;z-index:1}
-.login-welcome .eyebrow{color:#ffcf8a;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
-.login-welcome h2{margin:.6rem 0;font-size:2rem;line-height:1.16;letter-spacing:-.03em}
-.login-welcome p,.login-note{color:rgba(255,255,255,.78);font-size:.88rem}
-.login-benefits{display:grid;gap:.7rem;margin-top:1.4rem}
-.login-benefits span{display:flex;align-items:center;gap:.55rem;font-size:.85rem}
-.login-benefits i{font-style:normal;color:#ffd08b}
-.login-note{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem;font-size:.75rem}
-.login-main{display:flex;flex-direction:column;justify-content:center;padding:2.6rem clamp(1.4rem,5vw,3.2rem)}
-.login-main h3{font-size:1.65rem;color:var(--bleu-2);letter-spacing:-.025em}
-.login-main .login-subtitle{margin:.3rem 0 1.5rem;color:var(--texte-2);font-size:.9rem}
-.login-main .form{width:100%;gap:1rem}
-.login-main .field{gap:.4rem}
-.login-main .field label{color:#34483a}
-.login-main .field input{padding:.82rem .95rem;border-radius:11px;background:#fbfdfb}
-.login-main .field input:focus{background:#fff}
-.password-wrap{position:relative}
-.password-wrap input{width:100%;padding-right:4.6rem!important}
-.password-toggle{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);padding:.35rem;color:var(--bleu);font-size:.78rem;font-weight:700}
-.login-main .btn-primary{width:100%;justify-content:center;padding:.85rem 1rem;margin-top:.2rem;border-radius:11px}
-.demo-access{margin-top:1.1rem;padding:.8rem .9rem;border-radius:12px;background:#f2f8f3;border:1px solid #e2eee4;color:var(--texte-2);font-size:.78rem}
-.demo-access button{color:var(--bleu);font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.login-main .msg{margin-top:.3rem}
 @media(max-width:760px){
-  .hero{min-height:460px;padding:4rem 0 5.5rem}
-  .hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}
-  .hero p{font-size:1rem}
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-visual{min-height:300px;padding:1.6rem}
+  .auth-copy h1{font-size:2.2rem}
+  .auth-checks,.auth-foot{display:none}
+  .auth-panel{padding:2rem 1.3rem}
+  .app-layout{display:block}
+  .sidebar{position:fixed;z-index:20;top:0;left:0;width:min(290px,85vw);transform:translateX(-102%);transition:transform .22s;box-shadow:12px 0 40px #0d39244d}
+  .sidebar.open{transform:translateX(0)}
+  .mobile-menu{display:inline-flex}
+  .dashboard-grid{grid-template-columns:1fr}
+  .topbar{padding:.75rem 1rem}
+  .topbar h1{font-size:1.05rem}
+  .demo-chip{font-size:0}
+  .demo-chip::before{content:"Démo";font-size:.69rem}
+  .page-heading{align-items:flex-start;flex-direction:column}
 }
-@media(max-width:900px){
-  .hero-layout{grid-template-columns:1fr;gap:2rem}
-  .hero-copy{width:min(100%,820px);align-items:center;margin:0 auto;text-align:center}
-  .hero p{margin-inline:auto}
-  .hero .actions{justify-content:center}
-  .hero-success-card{justify-self:center}
-  .whatsapp{display:none}
-}
-@media(max-width:650px){
-  .teacher-controls{grid-template-columns:1fr}
-  .teacher-topbar{align-items:flex-start}
-  .teacher-student-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
-  .login-layout{grid-template-columns:1fr}
-  .login-aside{padding:1.25rem 1.4rem;gap:1rem}
-  .login-close{top:.65rem;right:.65rem;background:rgba(255,255,255,.17);color:#fff}
-  .login-welcome h2{font-size:1.4rem;margin:.35rem 0}
-  .login-welcome p,.login-benefits,.login-note{display:none}
-  .login-main{padding:1.7rem 1.4rem 2rem}
-  .login-main h3{font-size:1.4rem}
-  .modal:has(.login-layout){max-height:94vh}
+@media(max-width:560px){
+  .stats-grid{gap:.6rem}
+  .stat-card{padding:.85rem}
+  .stat-value{font-size:1.5rem}
+  .form-grid,.setting-grid,.form-panel form{grid-template-columns:1fr}
+  .form-panel .field.full{grid-column:auto}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .welcome-banner{align-items:flex-start;flex-direction:column}
+  .content{padding:1rem .75rem}
+  .panel{padding:.85rem}
+  .auth-visual{min-height:260px}
+  .table-wrap{border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-</style>
+  </style>
+
 </head>
 <body>
+  <main id="app" class="app-shell">
+    <div class="loading-card">Chargement de l’espace de gestion…</div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  "use strict";
 
-<!-- ===================== HEADER ===================== -->
-<header class="top">
-  <div class="container nav">
-    <a href="#accueil" class="logo">
-      <div class="mark">★</div>
-      <div>Groupe Scolaire Les Étoiles<small>Abidjan · Depuis 1994</small></div>
-    </a>
-    <nav class="menu" id="menu">
-      <a href="#accueil" class="active">Accueil</a>
-      <a href="#presentation">Présentation</a>
-      <a href="#niveaux">Niveaux</a>
-      <a href="#actualites">Actualités</a>
-      <a href="#admissions">Admissions</a>
-      <a href="#contact">Contact</a>
-      <button class="btn btn-gold" onclick="openStudent()">Espace élève</button>
-      <button class="btn btn-ghost" onclick="openTeacher()">Espace professeur</button>
-    </nav>
-    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-  </div>
-</header>
+  const PUBLIC_SITE_URL = "index.html";
+  const STORAGE_KEY = "ecole_les_etoiles_db_v1";
+  const SESSION_KEY = "ecole_les_etoiles_gestion_session";
+  const app = document.getElementById("app");
+  const toast = document.getElementById("toast");
+  const today = new Date().toISOString().slice(0, 10);
+  const defaults = {
+    config: {
+      ecole: "Groupe Scolaire Les Étoiles", ville: "Abidjan", devise: "FCFA",
+      trimestres: 3, fraisScolarite: 350000,
+      baremeMentions: [
+        { min: 16, label: "Très Bien", cls: "m-tb" },
+        { min: 14, label: "Bien", cls: "m-b" },
+        { min: 12, label: "Assez Bien", cls: "m-ab" },
+        { min: 10, label: "Passable", cls: "m-p" },
+        { min: 0, label: "Insuffisant", cls: "m-i" }
+      ]
+    },
+    actualites: [], classes: [], matieres: [], eleves: [], notes: [], absences: [],
+    paiements: [], depenses: [], preinscriptions: [], emplois: [], materiel: [],
+    gestionComptes: [], utilisateurs: [], publications: { T1: false, T2: false, T3: false }
+  };
+  const modules = [
+    ["dashboard", "⌂", "Vue d’ensemble", "Accueil"],
+    ["eleves", "♙", "Élèves", "Scolarité"],
+    ["personnel", "♧", "Personnel & comptes", "Scolarité"],
+    ["classes", "▦", "Classes & matières", "Scolarité"],
+    ["notes", "✎", "Notes & résultats", "Pédagogie"],
+    ["assiduite", "◷", "Présences & absences", "Pédagogie"],
+    ["finances", "◈", "Finances", "Administration"],
+    ["planning", "▤", "Emploi du temps", "Administration"],
+    ["admissions", "↗", "Admissions", "Administration"],
+    ["actualites", "▣", "Actualités", "Communication"],
+    ["inventaire", "◇", "Matériel & stocks", "Administration"],
+    ["sauvegarde", "⇧", "Paramètres & sauvegarde", "Administration"]
+  ];
+  const editPermissions = {
+    direction: modules.map(item => item[0]),
+    secretariat: ["eleves", "classes", "assiduite", "admissions", "actualites", "planning", "inventaire"],
+    enseignant: ["notes", "assiduite"],
+    pedagogie: ["notes", "assiduite", "planning", "actualites"],
+    comptabilite: ["finances"],
+    surveillance: ["assiduite"],
+    infirmier: ["assiduite"],
+    bibliotheque: ["inventaire"],
+    transport: [],
+    logistique: ["inventaire"]
+  };
+  const roleLabels = {
+    direction: "Direction", secretariat: "Secrétariat", enseignant: "Enseignant",
+    pedagogie: "Direction pédagogique", comptabilite: "Comptabilité",
+    surveillance: "Surveillance", infirmier: "Infirmerie",
+    bibliotheque: "Bibliothèque", transport: "Transport scolaire", logistique: "Logistique"
+  };
+  const permissions = {
+    direction: modules.map(item => item[0]),
+    secretariat: ["dashboard", "eleves", "personnel", "classes", "assiduite", "admissions", "actualites", "planning", "inventaire"],
+    enseignant: ["dashboard", "eleves", "classes", "notes", "assiduite", "planning"],
+    pedagogie: ["dashboard", "eleves", "classes", "notes", "assiduite", "planning", "actualites"],
+    comptabilite: ["dashboard", "eleves", "finances"],
+    surveillance: ["dashboard", "eleves", "assiduite", "planning"],
+    infirmier: ["dashboard", "eleves", "assiduite"],
+    bibliotheque: ["dashboard", "inventaire"],
+    transport: ["dashboard", "eleves", "planning"],
+    logistique: ["dashboard", "inventaire"]
+  };
+  let db;
+  let user = null;
+  let activeModule = "dashboard";
+  let fieldSequence = 0;
+  let toastTimer;
 
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="accueil">
-  <img class="hero-background" src="eleves-classe.jpg" alt="" aria-hidden="true" fetchpriority="high">
-  <div class="container hero-layout">
-    <div class="hero-copy">
-      <div class="badge">★ Établissement agréé par le Ministère de l'Éducation Nationale</div>
-      <h1>Former des esprits libres, <span>rigoureux et responsables</span>.</h1>
-      <p>Le Groupe Scolaire Les Étoiles accompagne chaque élève vers l'excellence académique et humaine, de la 6ᵉ à la Terminale, dans un cadre moderne et bienveillant.</p>
-      <div class="actions">
-        <a href="#admissions" class="btn btn-gold">Préinscription en ligne <span aria-hidden="true">→</span></a>
-        <a href="#presentation" class="btn btn-ghost">Découvrir l'école</a>
-      </div>
-    </div>
-    <aside class="hero-success-card" aria-labelledby="hero-success-title">
-      <div class="hero-success-top">
-        <span>VOTRE RÉUSSITE, NOTRE FIERTÉ</span>
-        <span class="hero-success-star" aria-hidden="true">✦</span>
-      </div>
-      <h2 id="hero-success-title">Chaque talent mérite de briller.</h2>
-      <p>Un accompagnement attentif, à chaque étape du parcours.</p>
-      <div class="hero-success-score">
-        <strong>98%</strong>
-        <span><b>Réussite au BAC</b><br>Ensemble vers l'excellence</span>
-      </div>
-      <div class="hero-success-progress" aria-hidden="true"><span></span></div>
-    </aside>
-  </div>
-</section>
+  function emptyDB() {
+    return JSON.parse(JSON.stringify(defaults));
+  }
 
-<!-- ===================== STATS ===================== -->
-<div class="container">
-  <div class="stats" id="stats">
-    <div class="stat"><b>1 200</b><span>Élèves accompagnés</span></div>
-    <div class="stat"><b>45</b><span>Professeurs qualifiés</span></div>
-    <div class="stat"><b>98 %</b><span>Taux de réussite au BAC</span></div>
-    <div class="stat"><b>30 ans</b><span>D'excellence éducative</span></div>
-  </div>
-</div>
-
-<!-- ===================== PRÉSENTATION ===================== -->
-<section id="presentation">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Notre école</div>
-      <h2>Un établissement à taille humaine, tourné vers l'avenir</h2>
-      <p>Depuis 1994, nous cultivons l'exigence intellectuelle, la discipline et le respect mutuel.</p>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="ico">🎯</div>
-        <h3>Notre mission</h3>
-        <p>Offrir une formation solide, ouverte sur le monde, qui prépare chaque élève à réussir ses études supérieures et à devenir un citoyen responsable.</p>
-      </div>
-      <div class="card">
-        <div class="ico">💡</div>
-        <h3>Notre vision</h3>
-        <p>Être une référence en Côte d'Ivoire par la qualité de nos enseignements, l'accompagnement personnalisé et l'usage raisonné du numérique.</p>
-      </div>
-      <div class="card">
-        <div class="ico">🤝</div>
-        <h3>Nos valeurs</h3>
-        <p>Excellence, intégrité, solidarité, curiosité et respect. Ces valeurs guident notre projet éducatif au quotidien.</p>
-      </div>
-      <div class="card">
-        <div class="ico">👩‍🏫</div>
-        <h3>Le mot de la direction</h3>
-        <p>« Chaque enfant porte en lui une promesse. Notre rôle est de lui donner les moyens de la tenir. » — Mme Aïcha Koné, Directrice Générale.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== NIVEAUX ===================== -->
-<section id="niveaux" style="background:var(--gris)">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Parcours</div>
-      <h2>Niveaux et filières</h2>
-      <p>Un continuum pédagogique cohérent, du collège au lycée.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card"><span class="tag">Collège</span><h3>6ᵉ · 5ᵉ · 4ᵉ · 3ᵉ</h3><p>Cycle d'observation et d'orientation. Acquisition des fondamentaux et méthodes de travail.</p></div>
-      <div class="card"><span class="tag">Lycée</span><h3>Seconde · Première · Terminale</h3><p>Séries A (littéraire), C et D (scientifiques). Préparation intensive au BAC.</p></div>
-      <div class="card"><span class="tag">Technique</span><h3>Filières STT & STI</h3><p>Formation professionnalisante en gestion, comptabilité et informatique industrielle.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ACTUALITÉS ===================== -->
-<section id="actualites">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Vie de l'école</div>
-      <h2>Actualités & annonces</h2>
-      <p>Les dernières informations importantes pour les familles.</p>
-    </div>
-    <div class="grid-3 news" id="news-grid"></div>
-  </div>
-</section>
-
-<!-- ===================== ADMISSIONS ===================== -->
-<section id="admissions" style="background:var(--gris)">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Inscriptions</div>
-      <h2>Préinscription en ligne</h2>
-      <p>Préinscription en mode démonstration : aucune demande n'est transmise au secrétariat.</p>
-    </div>
-    <form class="form" id="preinscription-form">
-      <div class="row">
-        <div class="field"><label>Nom de l'élève *</label><input required name="nom" placeholder="Ex. Koné" /></div>
-        <div class="field"><label>Prénoms *</label><input required name="prenoms" placeholder="Ex. Awa" /></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Date de naissance *</label><input required type="date" name="naissance" /></div>
-        <div class="field"><label>Sexe *</label><select required name="sexe"><option value="">Choisir</option><option>Fille</option><option>Garçon</option></select></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Niveau demandé *</label>
-          <select required name="niveau">
-            <option value="">Choisir</option><option>6ᵉ</option><option>5ᵉ</option><option>4ᵉ</option><option>3ᵉ</option>
-            <option>Seconde</option><option>Première</option><option>Terminale</option>
-            <option>STT</option><option>STI</option>
-          </select>
-        </div>
-        <div class="field"><label>Établissement précédent</label><input name="etab" placeholder="Ex. EPV Saint-Jean" /></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Nom du parent / tuteur *</label><input required name="parent" placeholder="Ex. M. Koné" /></div>
-        <div class="field"><label>Téléphone / WhatsApp *</label><input required name="tel" placeholder="+225 07 00 00 00" /></div>
-      </div>
-      <div class="field"><label>Email</label><input type="email" name="email" placeholder="parent@email.com" /></div>
-      <div class="field"><label>Message / précisions</label><textarea rows="3" name="message" placeholder="Optionnel"></textarea></div>
-      <div class="field">
-        <label style="display:flex;gap:.5rem;align-items:flex-start;font-weight:500">
-          <input type="checkbox" required style="margin-top:.25rem" />
-          <span>J'accepte que mes informations soient utilisées pour le traitement de la préinscription. (Aucune donnée n'est partagée à des tiers.)</span>
-        </label>
-      </div>
-      <div class="msg" id="preinsc-msg"></div>
-      <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
-    </form>
-  </div>
-</section>
-
-<!-- ===================== GALERIE + CALENDRIER ===================== -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">En images</div>
-      <h2>Galerie & vie scolaire</h2>
-      <p>Photos d’illustration de la vie scolaire et des apprentissages.</p>
-    </div>
-    <div class="gallery">
-      <figure><img src="eleves-classe.jpg" alt="Des élèves réunis dans leur salle de classe" loading="lazy"><figcaption>Apprendre ensemble</figcaption></figure>
-      <figure><img src="eleve-lecture.jpg" alt="Une élève concentrée sur son apprentissage" loading="lazy"><figcaption>Développer sa curiosité</figcaption></figure>
-      <figure><img src="activite-scolaire.jpg" alt="Des élèves participant à une activité scolaire" loading="lazy"><figcaption>Grandir et s'épanouir</figcaption></figure>
-      <figure><img src="ecole-etude.jpg" alt="Une séance d'étude en classe" loading="lazy"><figcaption>Construire son avenir</figcaption></figure>
-    </div>
-    <div class="card" style="margin-top:1.5rem">
-      <h3>📅 Calendrier scolaire 2025-2026</h3>
-      <table>
-        <tr><th>Période</th><th>Dates</th></tr>
-        <tr><td>Rentrée scolaire</td><td>15 septembre 2025</td></tr>
-        <tr><td>Trimestre 1</td><td>15 sept. – 20 déc. 2025</td></tr>
-        <tr><td>Trimestre 2</td><td>12 janv. – 27 mars 2026</td></tr>
-        <tr><td>Trimestre 3</td><td>13 avr. – 30 juin 2026</td></tr>
-        <tr><td>Vacances d'été</td><td>1ᵉʳ juillet – 14 sept. 2026</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact" style="background:var(--gris)">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Nous joindre</div>
-      <h2>Contact</h2>
-      <p>Une question ? Retrouvez nos coordonnées. Le formulaire ci-dessous est une démonstration locale.</p>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>📍 Adresse</h3>
-        <p>Cocody, Riviera Palmeraie<br/>Abidjan, Côte d'Ivoire</p>
-        <h3 style="margin-top:1rem">📞 Téléphone</h3>
-        <p>+225 27 22 45 67 89</p>
-        <h3 style="margin-top:1rem">💬 WhatsApp</h3>
-        <p>+225 07 89 12 34 56</p>
-        <h3 style="margin-top:1rem">✉️ Email</h3>
-        <p>contact@lesetoiles.ci</p>
-        <a class="btn btn-gold" style="margin-top:1rem" href="https://wa.me/2250789123456" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-      </div>
-      <div class="card" style="padding:0;overflow:hidden">
-        <iframe title="Carte de localisation" style="border:0;width:100%;height:100%;min-height:320px" loading="lazy"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-4.05%2C5.34%2C-3.95%2C5.40&amp;layer=mapnik"></iframe>
-      </div>
-    </div>
-    <form class="form" id="contact-form" style="margin-top:1.5rem">
-      <div class="row">
-        <div class="field"><label>Nom complet *</label><input required name="nom" /></div>
-        <div class="field"><label>Email *</label><input required type="email" name="email" /></div>
-      </div>
-      <div class="field"><label>Sujet</label><input name="sujet" placeholder="Ex. Demande d'information" /></div>
-      <div class="field"><label>Message *</label><textarea required rows="4" name="message"></textarea></div>
-      <div class="msg" id="contact-msg"></div>
-      <button class="btn btn-primary" type="submit">Envoyer le message</button>
-    </form>
-  </div>
-</section>
-
-<!-- ===================== FOOTER ===================== -->
-<footer>
-  <div class="container">
-    <div class="cols">
-      <div>
-        <div class="logo" style="color:#fff"><div class="mark">★</div><div>Groupe Scolaire Les Étoiles<small style="color:#c9d6f5">Abidjan · Depuis 1994</small></div></div>
-        <p style="margin-top:.8rem;font-size:.88rem">Former des esprits libres, rigoureux et responsables.</p>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <a href="#accueil">Accueil</a><a href="#presentation">Présentation</a><a href="#niveaux">Niveaux</a><a href="#admissions">Admissions</a>
-      </div>
-      <div>
-        <h4>Espace</h4>
-        <a href="#" onclick="openStudent();return false">Espace élève</a>
-        <a href="#" onclick="openTeacher();return false">Espace professeur</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h4>Coordonnées</h4>
-        <p style="font-size:.88rem">Cocody, Riviera Palmeraie<br/>Abidjan, Côte d'Ivoire<br/>+225 27 22 45 67 89</p>
-      </div>
-    </div>
-    <div class="bottom">© <span id="year"></span> Groupe Scolaire Les Étoiles — Tous droits réservés. Mentions légales · Politique de confidentialité</div>
-  </div>
-</footer>
-
-<a class="whatsapp" href="https://wa.me/2250789123456" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-
-<!-- ===================== MODAL ESPACE ÉLÈVE ===================== -->
-<div class="overlay" id="student-overlay">
-  <div class="modal" style="max-width:1000px">
-    <div class="modal-head">
-      <h3>🎓 Espace élève</h3>
-      <button class="close" onclick="closeModal('student-overlay')">×</button>
-    </div>
-    <div class="modal-body" id="student-body">
-      <!-- contenu injecté par JS -->
-    </div>
-  </div>
-</div>
-
-<!-- ===================== MODAL ESPACE PROFESSEUR ===================== -->
-<div class="overlay" id="teacher-overlay">
-  <div class="modal" style="max-width:1000px">
-    <div class="modal-head">
-      <h3>👩‍🏫 Espace professeur</h3>
-      <button class="close" aria-label="Fermer" onclick="closeModal('teacher-overlay')">×</button>
-    </div>
-    <div class="modal-body" id="teacher-body"></div>
-  </div>
-</div>
-
-<!-- ===================== MODAL ACTUALITÉ ===================== -->
-<div class="overlay" id="news-overlay">
-  <article class="modal" style="max-width:640px">
-    <div class="modal-head">
-      <h3 id="news-title">Actualité</h3>
-      <button class="close" aria-label="Fermer" onclick="closeModal('news-overlay')">×</button>
-    </div>
-    <div class="modal-body" id="news-body"></div>
-  </article>
-</div>
-
-<script>
-/* =========================================================
-   DONNÉES DE DÉMONSTRATION (persistées en localStorage)
-   ========================================================= */
-const STORAGE_KEY = 'ecole_les_etoiles_db_v1';
-
-const DEFAULT_DB = {
-  config: {
-    ecole: 'Groupe Scolaire Les Étoiles',
-    ville: 'Abidjan',
-    devise: 'FCFA',
-    trimestres: 3,
-    baremeMentions: [
-      { min: 16, label: 'Très Bien', cls: 'm-tb' },
-      { min: 14, label: 'Bien', cls: 'm-b' },
-      { min: 12, label: 'Assez Bien', cls: 'm-ab' },
-      { min: 10, label: 'Passable', cls: 'm-p' },
-      { min: 0,  label: 'Insuffisant', cls: 'm-i' }
-    ]
-  },
-  actualites: [
-    { id: 1, date: '2025-09-10', titre: 'Rentrée scolaire 2025-2026', resume: 'La rentrée aura lieu le 15 septembre 2025 pour tous les niveaux.', contenu: 'Les listes de classes seront affichées le 12 septembre dans le hall principal. Les élèves doivent se présenter en uniforme complet avec leurs fournitures.' },
-    { id: 2, date: '2025-08-25', titre: 'Résultats exceptionnels au BAC 2025', resume: '98 % de réussite, dont 42 mentions Très Bien.', contenu: 'Félicitations à nos 180 candidats. La cérémonie de remise des diplômes aura lieu le 5 octobre à 10h dans la cour d\'honneur.' },
-    { id: 3, date: '2025-08-18', titre: 'Journée portes ouvertes', resume: 'Venez découvrir nos locaux et rencontrer l\'équipe pédagogique le 30 août.', contenu: 'De 9h à 16h, visites guidées, présentation des filières et échanges avec les professeurs. Inscription gratuite.' }
-  ],
-  classes: [
-    { id: 1, nom: '6ᵉ A', niveau: '6ᵉ', prof: 'M. Kouassi' },
-    { id: 2, nom: '5ᵉ B', niveau: '5ᵉ', prof: 'Mme Diallo' },
-    { id: 3, nom: '4ᵉ A', niveau: '4ᵉ', prof: 'M. Traoré' },
-    { id: 4, nom: '3ᵉ C', niveau: '3ᵉ', prof: 'Mme Bamba' },
-    { id: 5, nom: 'Seconde A', niveau: 'Seconde', prof: 'M. Yao' },
-    { id: 6, nom: 'Terminale D', niveau: 'Terminale', prof: 'Mme Ndiaye' }
-  ],
-  matieres: [
-    { id: 1, nom: 'Mathématiques', coef: 4 },
-    { id: 2, nom: 'Français', coef: 4 },
-    { id: 3, nom: 'Anglais', coef: 2 },
-    { id: 4, nom: 'Histoire-Géographie', coef: 2 },
-    { id: 5, nom: 'Sciences Physiques', coef: 3 },
-    { id: 6, nom: 'SVT', coef: 2 },
-    { id: 7, nom: 'Philosophie', coef: 2 },
-    { id: 8, nom: 'EPS', coef: 1 }
-  ],
-  eleves: [
-    { id: 1, matricule: '2025-0001', nom: 'Koné', prenoms: 'Awa', sexe: 'F', classeId: 6, motDePasse: 'eleve123', dateNaissance: '2008-03-12' },
-    { id: 2, matricule: '2025-0002', nom: 'Diabaté', prenoms: 'Ibrahim', sexe: 'M', classeId: 6, motDePasse: 'eleve123', dateNaissance: '2008-07-04' },
-    { id: 3, matricule: '2025-0003', nom: 'Ouattara', prenoms: 'Fatoumata', sexe: 'F', classeId: 5, motDePasse: 'eleve123', dateNaissance: '2009-01-20' },
-    { id: 4, matricule: '2025-0004', nom: 'Kouamé', prenoms: 'Jean', sexe: 'M', classeId: 5, motDePasse: 'eleve123', dateNaissance: '2009-05-11' },
-    { id: 5, matricule: '2025-0005', nom: 'Bamba', prenoms: 'Aïcha', sexe: 'F', classeId: 4, motDePasse: 'eleve123', dateNaissance: '2010-09-30' },
-    { id: 6, matricule: '2025-0006', nom: 'Traoré', prenoms: 'Moussa', sexe: 'M', classeId: 4, motDePasse: 'eleve123', dateNaissance: '2010-12-02' },
-    { id: 7, matricule: '2025-0007', nom: 'Yao', prenoms: 'Grâce', sexe: 'F', classeId: 3, motDePasse: 'eleve123', dateNaissance: '2011-04-17' },
-    { id: 8, matricule: '2025-0008', nom: 'Ndiaye', prenoms: 'Cheikh', sexe: 'M', classeId: 3, motDePasse: 'eleve123', dateNaissance: '2011-08-22' },
-    { id: 9, matricule: '2025-0009', nom: 'Kouassi', prenoms: 'Marie', sexe: 'F', classeId: 2, motDePasse: 'eleve123', dateNaissance: '2012-02-14' },
-    { id: 10, matricule: '2025-0010', nom: 'Diallo', prenoms: 'Ousmane', sexe: 'M', classeId: 2, motDePasse: 'eleve123', dateNaissance: '2012-06-08' },
-    { id: 11, matricule: '2025-0011', nom: 'Gbagbo', prenoms: 'Estelle', sexe: 'F', classeId: 1, motDePasse: 'eleve123', dateNaissance: '2013-10-01' },
-    { id: 12, matricule: '2025-0012', nom: 'Soro', prenoms: 'Yann', sexe: 'M', classeId: 1, motDePasse: 'eleve123', dateNaissance: '2013-11-19' }
-  ],
-  notes: [], // générées ci-dessous
-  absences: [
-    { id: 1, eleveId: 1, date: '2025-10-03', motif: 'Maladie', justifiee: true },
-    { id: 2, eleveId: 1, date: '2025-11-12', motif: 'Raison familiale', justifiee: false },
-    { id: 3, eleveId: 2, date: '2025-10-20', motif: 'Rendez-vous médical', justifiee: true }
-  ],
-  paiements: [
-    { id: 1, eleveId: 1, montant: 250000, tranche: '1ᵉʳ versement', date: '2025-09-14', mode: 'Mobile Money' },
-    { id: 2, eleveId: 2, montant: 150000, tranche: '1ᵉʳ versement', date: '2025-09-15', mode: 'Espèces' }
-  ],
-  preinscriptions: [],
-  depenses: [],
-  emplois: [],
-  materiel: [],
-  gestionComptes: [],
-  utilisateurs: [],
-  historiqueNotes: []
-};
-
-/* Génération de notes fictives cohérentes */
-(function seedNotes(){
-  const db = DEFAULT_DB;
-  let nid = 1;
-  db.eleves.forEach(el => {
-    db.matieres.forEach(m => {
-      ['T1','T2','T3'].forEach(periode => {
-        if (periode === 'T3') return; // T3 non encore publié pour démo
-        const base = 8 + Math.floor(Math.random()*10); // 8..17
-        ['interro','devoir','compo'].forEach(type => {
-          if (Math.random() < 0.15) return; // quelques notes manquantes
-          const val = Math.max(0, Math.min(20, base + (Math.random()*4 - 2)));
-          db.notes.push({
-            id: nid++,
-            eleveId: el.id,
-            matiereId: m.id,
-            periode,
-            type,
-            valeur: Math.round(val*4)/4, // arrondi au 0.25
-            saisiPar: 'Professeur',
-            saisiLe: new Date().toISOString()
-          });
-        });
-      });
-    });
-  });
-  // Publication T1 et T2
-  db.publications = { T1: true, T2: true, T3: false };
-})();
-
-/* =========================================================
-   UTILITAIRES DB
-   ========================================================= */
-function loadDB(){
-  try {
+  function loadDB() {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const db = JSON.parse(raw);
-      if (!Array.isArray(db.preinscriptions)) db.preinscriptions = [];
-      if (!Array.isArray(db.gestionComptes)) db.gestionComptes = [];
-      if (Array.isArray(db.utilisateurs)) {
-        db.utilisateurs = db.utilisateurs.filter(u => u.role !== 'admin');
-      }
-      return db;
+    if (!raw) return emptyDB();
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("Les données enregistrées ne sont pas valides. Exportez une sauvegarde avant toute réinitialisation.");
     }
-  } catch(e){ console.warn('DB corrompue, réinitialisation', e); }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
-  return JSON.parse(JSON.stringify(DEFAULT_DB));
-}
-function saveDB(db){ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-let DB = loadDB();
-
-/* =========================================================
-   CALCULS PÉDAGOGIQUES
-   ========================================================= */
-// Moyenne d'une matière pour un élève sur une période (pondération interro×1, devoir×2, compo×3)
-function moyenneMatiere(eleveId, matiereId, periode){
-  const pond = { interro: 1, devoir: 2, compo: 3 };
-  const notes = DB.notes.filter(n => n.eleveId === eleveId && n.matiereId === matiereId && n.periode === periode);
-  if (!notes.length) return null;
-  let sum = 0, wsum = 0;
-  notes.forEach(n => { const w = pond[n.type] || 1; sum += n.valeur * w; wsum += w; });
-  return sum / wsum;
-}
-
-// Moyenne générale pondérée par les coefficients
-function moyenneGenerale(eleveId, periode){
-  let sum = 0, coefSum = 0;
-  DB.matieres.forEach(m => {
-    const moy = moyenneMatiere(eleveId, m.id, periode);
-    if (moy === null) return;
-    sum += moy * m.coef;
-    coefSum += m.coef;
-  });
-  if (!coefSum) return null;
-  return sum / coefSum;
-}
-
-// Rang d'un élève dans sa classe sur une période
-function rangEleve(eleveId, periode){
-  const eleve = DB.eleves.find(e => e.id === eleveId);
-  if (!eleve) return null;
-  const camarades = DB.eleves.filter(e => e.classeId === eleve.classeId);
-  const moyennes = camarades.map(e => ({ id: e.id, moy: moyenneGenerale(e.id, periode) }))
-    .filter(x => x.moy !== null)
-    .sort((a,b) => b.moy - a.moy);
-  const index = moyennes.findIndex(x => x.id === eleveId);
-  return index === -1 ? null : { rang: index + 1, total: moyennes.length };
-}
-
-function mention(moy){
-  if (moy === null) return { label: '—', cls: '' };
-  for (const b of DB.config.baremeMentions){
-    if (moy >= b.min) return { label: b.label, cls: b.cls };
+    const base = emptyDB();
+    let migrated = false;
+    Object.keys(base).forEach(key => {
+      if (data[key] === undefined || data[key] === null) {
+        data[key] = base[key];
+        migrated = true;
+      }
+    });
+    Object.keys(base).forEach(key => {
+      if (Array.isArray(base[key]) && !Array.isArray(data[key])) {
+        throw new Error(`Les données « ${key} » sont invalides. La sauvegarde n’a pas été modifiée.`);
+      }
+    });
+    if (typeof data.config !== "object" || Array.isArray(data.config)) {
+      data.config = base.config;
+      migrated = true;
+    }
+    if (Object.keys(base.config).some(key => data.config[key] === undefined)) migrated = true;
+    data.config = { ...base.config, ...data.config };
+    data.publications = { ...base.publications, ...(data.publications || {}) };
+    if (Array.isArray(data.utilisateurs)) {
+      const remaining = data.utilisateurs.filter(account => account.role !== "admin");
+      migrated = migrated || remaining.length !== data.utilisateurs.length;
+      data.utilisateurs = remaining;
+    }
+    if (migrated) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+    return data;
   }
-  return { label: '—', cls: '' };
-}
 
-const fmt = (n, d=2) => n === null || n === undefined ? '—' : n.toFixed(d).replace('.', ',');
-
-/* =========================================================
-   RENDU DU SITE
-   ========================================================= */
-function renderNews(){
-  const grid = document.getElementById('news-grid');
-  grid.innerHTML = DB.actualites.map(a => `
-    <article class="card">
-      <div class="date">${new Date(a.date).toLocaleDateString('fr-FR', {day:'numeric',month:'long',year:'numeric'})}</div>
-      <h3>${escapeHtml(a.titre)}</h3>
-      <p>${escapeHtml(a.resume)}</p>
-      <button type="button" class="more" onclick="openNews(${a.id})">Lire la suite →</button>
-    </article>
-  `).join('');
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-function openNews(id){
-  const article = DB.actualites.find(item => item.id === id);
-  if (!article) return;
-  document.getElementById('news-title').textContent = article.titre;
-  document.getElementById('news-body').innerHTML = `
-    <p class="news date">${new Date(article.date).toLocaleDateString('fr-FR', {day:'numeric',month:'long',year:'numeric'})}</p>
-    <p style="white-space:pre-wrap;margin-top:.8rem">${escapeHtml(article.contenu || article.resume)}</p>
-  `;
-  openModal('news-overlay');
-}
-
-/* =========================================================
-   MODALES
-   ========================================================= */
-function openModal(id){ document.getElementById(id).classList.add('show'); document.body.style.overflow='hidden'; }
-function closeModal(id){ document.getElementById(id).classList.remove('show'); document.body.style.overflow=''; }
-document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
-
-/* =========================================================
-   ESPACE ÉLÈVE
-   ========================================================= */
-let currentStudent = null;
-let currentPeriode = 'T1';
-let currentTeacher = null;
-let teacherNotice = null;
-
-function openStudent(){
-  const body = document.getElementById('student-body');
-  if (!currentStudent){
-    body.innerHTML = loginFormHtml('élève');
-    openModal('student-overlay');
-    return;
+  function saveDB() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
   }
-  renderStudentDashboard();
-  openModal('student-overlay');
-}
 
-function loginFormHtml(){
-  return `
-    <div class="login-layout">
-      <button class="login-close" type="button" aria-label="Fermer la fenêtre de connexion" onclick="closeModal('student-overlay')">×</button>
-      <aside class="login-aside">
-        <div class="login-brand"><span class="mark">★</span><span>Les Étoiles<small>Groupe scolaire · Abidjan</small></span></div>
-        <div class="login-welcome">
-          <span class="eyebrow">Votre espace scolaire</span>
-          <h2>Heureux de vous retrouver.</h2>
-          <p>Connectez-vous pour suivre votre parcours et retrouver vos informations scolaires.</p>
-          <div class="login-benefits">
-            <span><i>✓</i> Notes et résultats par trimestre</span>
-            <span><i>✓</i> Informations de vie scolaire</span>
-            <span><i>✓</i> Accès simple, depuis tout appareil</span>
-          </div>
-        </div>
-        <p class="login-note">Mode démonstration : les comptes et données sont enregistrés dans ce navigateur. Cette page ne remplace pas un service d'authentification sécurisé.</p>
-      </aside>
-      <div class="login-main">
-        <h3>Connexion élève</h3>
-        <p class="login-subtitle">Accédez à votre espace et consultez votre parcours.</p>
-        <form class="form" id="login-form" data-role="student">
-          <div class="field">
-            <label for="login-id-student">Matricule</label>
-            <input required id="login-id-student" name="login-id" autocomplete="username" autocapitalize="off" placeholder="2025-0001" />
-          </div>
-          <div class="field">
-            <label for="login-pwd-student">Mot de passe</label>
-            <div class="password-wrap">
-              <input required id="login-pwd-student" name="login-pwd" type="password" autocomplete="current-password" placeholder="Votre mot de passe" />
-              <button class="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" onclick="togglePassword(this)">Afficher</button>
-            </div>
-          </div>
-          <div class="msg" id="login-msg" role="status" aria-live="polite"></div>
-          <button class="btn btn-primary" type="submit">Se connecter <span aria-hidden="true">→</span></button>
-        </form>
-        <div class="demo-access">Accès de démonstration : matricule <b>2025-0001</b>, mot de passe <b>eleve123</b>.</div>
-      </div>
-    </div>
-  `;
-}
-
-document.getElementById('student-overlay').addEventListener('submit', e => {
-  if (e.target.id !== 'login-form') return;
-  e.preventDefault();
-  const id = e.target.elements.namedItem('login-id').value.trim();
-  const pwd = e.target.elements.namedItem('login-pwd').value;
-  const msg = e.target.querySelector('#login-msg');
-  const eleve = DB.eleves.find(el => el.matricule === id && el.motDePasse === pwd);
-  if (!eleve){ msg.className='msg err'; msg.textContent='Matricule ou mot de passe incorrect.'; return; }
-  currentStudent = eleve;
-  renderStudentDashboard();
-});
-
-function togglePassword(button){
-  const input = button.closest('.password-wrap').querySelector('input');
-  const visible = input.type === 'password';
-  input.type = visible ? 'text' : 'password';
-  button.textContent = visible ? 'Masquer' : 'Afficher';
-  button.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
-  button.setAttribute('aria-pressed', String(visible));
-}
-
-function renderStudentDashboard(){
-  const el = currentStudent;
-  const body = document.getElementById('student-body');
-  const classe = DB.classes.find(c => c.id === el.classeId);
-  const moy = moyenneGenerale(el.id, currentPeriode);
-  const rg = rangEleve(el.id, currentPeriode);
-  const mt = mention(moy);
-  const abs = DB.absences.filter(a => a.eleveId === el.id);
-  const publie = DB.publications[currentPeriode];
-
-  // Matières
-  const lignesMatieres = DB.matieres.map(m => {
-    const mm = moyenneMatiere(el.id, m.id, currentPeriode);
-    if (mm === null) return '';
-    const mmM = mention(mm);
-    return `<tr>
-      <td><b>${m.nom}</b></td>
-      <td>${m.coef}</td>
-      <td>${fmt(mm)}</td>
-      <td>${mm* m.coef ? fmt(mm*m.coef) : '—'}</td>
-      <td><span class="mention ${mmM.cls}">${mmM.label}</span></td>
-    </tr>`;
-  }).join('');
-
-  body.innerHTML = `
-    <div class="student-grid">
-      <aside class="side">
-        <div class="who">
-          <div class="avatar">${el.prenoms[0]}${el.nom[0]}</div>
-          <div>
-            <b>${escapeHtml(el.prenoms)} ${escapeHtml(el.nom)}</b><br/>
-            <small class="mini">${el.matricule}</small>
-          </div>
-        </div>
-        <p class="mini" style="margin-bottom:.6rem">Classe : <b>${classe ? classe.nom : '—'}</b></p>
-        <nav>
-          <a class="active" href="#" onclick="return false">📊 Mes notes</a>
-          <a href="#" onclick="showAbsences();return false">🗓️ Absences</a>
-          <a href="#" onclick="printBulletin();return false">📄 Bulletin PDF</a>
-          <a href="#" onclick="logoutStudent();return false">🚪 Déconnexion</a>
-        </nav>
-      </aside>
-      <main>
-        <div class="inline" style="justify-content:space-between;margin-bottom:1rem">
-          <h3 style="color:var(--bleu)">Relevé de notes</h3>
-          <select id="periode-select" onchange="changePeriode(this.value)">
-            <option value="T1" ${currentPeriode==='T1'?'selected':''}>Trimestre 1</option>
-            <option value="T2" ${currentPeriode==='T2'?'selected':''}>Trimestre 2</option>
-            <option value="T3" ${currentPeriode==='T3'?'selected':''}>Trimestre 3</option>
-          </select>
-        </div>
-        ${publie ? '' : '<div class="msg err" style="display:block">Résultats non encore publiés pour cette période.</div>'}
-        <div class="kpi">
-          <div class="box"><b>${fmt(moy)}</b><span>Moyenne / 20</span></div>
-          <div class="box"><b>${rg ? rg.rang + 'ᵉ' : '—'}</b><span>Rang${rg ? ' / ' + rg.total : ''}</span></div>
-          <div class="box"><b><span class="mention ${mt.cls}">${mt.label}</span></b><span>Mention</span></div>
-        </div>
-        <table>
-          <thead><tr><th>Matière</th><th>Coef</th><th>Moyenne</th><th>Total</th><th>Appréciation</th></tr></thead>
-          <tbody>${lignesMatieres || '<tr><td colspan="5">Aucune note disponible.</td></tr>'}</tbody>
-        </table>
-        <p class="mini" style="margin-top:.8rem">Pondération : interrogations ×1, devoirs ×2, compositions ×3. Moyenne générale pondérée par les coefficients.</p>
-      </main>
-    </div>
-  `;
-}
-
-function changePeriode(p){ currentPeriode = p; renderStudentDashboard(); }
-
-function showAbsences(){
-  const el = currentStudent;
-  const abs = DB.absences.filter(a => a.eleveId === el.id);
-  const body = document.getElementById('student-body');
-  body.innerHTML = `
-    <div class="inline" style="justify-content:space-between;margin-bottom:1rem">
-      <h3 style="color:var(--bleu)">Absences de ${escapeHtml(el.prenoms)}</h3>
-      <button class="btn btn-ghost" onclick="renderStudentDashboard()">← Retour</button>
-    </div>
-    ${abs.length ? `<table><thead><tr><th>Date</th><th>Motif</th><th>Statut</th></tr></thead><tbody>
-      ${abs.map(a => `<tr><td>${new Date(a.date).toLocaleDateString('fr-FR')}</td><td>${escapeHtml(a.motif)}</td><td>${a.justifiee ? '<span class="badge-ok">Justifiée</span>' : '<span class="badge-warn">Non justifiée</span>'}</td></tr>`).join('')}
-    </tbody></table>` : '<p class="mini">Aucune absence enregistrée. 🎉</p>'}
-  `;
-}
-
-function printBulletin(){
-  const el = currentStudent;
-  const classe = DB.classes.find(c => c.id === el.classeId);
-  const moy = moyenneGenerale(el.id, currentPeriode);
-  const rg = rangEleve(el.id, currentPeriode);
-  const mt = mention(moy);
-  let rows = '';
-  DB.matieres.forEach(m => {
-    const mm = moyenneMatiere(el.id, m.id, currentPeriode);
-    if (mm === null) return;
-    rows += `<tr><td>${m.nom}</td><td>${m.coef}</td><td>${fmt(mm)}</td><td>${fmt(mm*m.coef)}</td></tr>`;
-  });
-  const w = window.open('', '_blank');
-  w.document.write(`
-    <html><head><title>Bulletin ${el.matricule}</title>
-    <style>
-      body{font-family:Arial,sans-serif;padding:30px;color:#0f172a}
-      header{text-align:center;border-bottom:3px double #0b1f4b;padding-bottom:12px;margin-bottom:20px}
-      h1{color:#0b1f4b;margin:0;font-size:20px}
-      h2{color:#d4a017;margin:4px 0 0;font-size:13px;font-weight:600}
-      table{width:100%;border-collapse:collapse;margin-top:15px}
-      th,td{border:1px solid #cbd5e1;padding:7px;text-align:left;font-size:13px}
-      th{background:#0b1f4b;color:#fff}
-      .info{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
-      .kpi{margin-top:15px;display:flex;gap:12px;font-size:14px}
-      .kpi div{border:1px solid #cbd5e1;padding:8px 14px;border-radius:6px}
-      .sign{margin-top:40px;display:flex;justify-content:space-between;font-size:12px}
-      .sign div{width:30%;text-align:center;border-top:1px solid #0b1f4b;padding-top:6px}
-    </style></head><body>
-    <header>
-      <h1>${DB.config.ecole}</h1>
-      <h2>${DB.config.ville} — Bulletin de notes · ${currentPeriode}</h2>
-    </header>
-    <div class="info">
-      <div><b>Élève :</b> ${el.prenoms} ${el.nom}<br/><b>Matricule :</b> ${el.matricule}</div>
-      <div><b>Classe :</b> ${classe ? classe.nom : '—'}<br/><b>Année :</b> 2025-2026</div>
-    </div>
-    <table><thead><tr><th>Matière</th><th>Coef</th><th>Moyenne /20</th><th>Total (moy×coef)</th></tr></thead>
-    <tbody>${rows}</tbody></table>
-    <div class="kpi">
-      <div><b>Moyenne générale :</b> ${fmt(moy)} / 20</div>
-      <div><b>Rang :</b> ${rg ? rg.rang + 'ᵉ / ' + rg.total : '—'}</div>
-      <div><b>Mention :</b> ${mt.label}</div>
-    </div>
-    <div class="sign">
-      <div>Le professeur principal</div>
-      <div>Le parent / tuteur</div>
-      <div>La direction</div>
-    </div>
-    </body></html>
-  `);
-  w.document.close();
-  setTimeout(() => w.print(), 400);
-}
-
-function logoutStudent(){ currentStudent = null; openStudent(); }
-
-/* =========================================================
-   ESPACE PROFESSEUR
-   ========================================================= */
-const TEACHER_ROLES = ['enseignant', 'pedagogie', 'direction'];
-
-function openTeacher(){
-  const body = document.getElementById('teacher-body');
-  if (currentTeacher) renderTeacherDashboard();
-  else body.innerHTML = teacherLoginFormHtml();
-  openModal('teacher-overlay');
-}
-
-function teacherLoginFormHtml(){
-  return `
-    <div class="login-layout">
-      <button class="login-close" type="button" aria-label="Fermer la fenêtre de connexion" onclick="closeModal('teacher-overlay')">×</button>
-      <aside class="login-aside">
-        <div class="login-brand"><span class="mark">★</span><span>Les Étoiles<small>Groupe scolaire · Abidjan</small></span></div>
-        <div class="login-welcome">
-          <span class="eyebrow">Espace pédagogique</span>
-          <h2>Accompagnez chaque réussite.</h2>
-          <p>Retrouvez vos classes et saisissez les évaluations de vos élèves.</p>
-          <div class="login-benefits">
-            <span><i>✓</i> Saisie des notes sur 20</span>
-            <span><i>✓</i> Moyennes actualisées automatiquement</span>
-            <span><i>✓</i> Notes visibles dans l’espace élève</span>
-          </div>
-        </div>
-        <p class="login-note">Espace de démonstration : les données sont enregistrées dans ce navigateur. Un service serveur est nécessaire pour une utilisation sécurisée en production.</p>
-      </aside>
-      <div class="login-main">
-        <h3>Connexion professeur</h3>
-        <p class="login-subtitle">Utilisez l’adresse e-mail et le mot de passe fournis par la direction.</p>
-        <form class="form" id="teacher-login-form">
-          <div class="field">
-            <label for="teacher-login-email">Adresse e-mail</label>
-            <input required id="teacher-login-email" name="email" type="email" autocomplete="username" placeholder="professeur@ecole.ci" />
-          </div>
-          <div class="field">
-            <label for="teacher-login-password">Mot de passe</label>
-            <div class="password-wrap">
-              <input required id="teacher-login-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" />
-              <button class="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" onclick="togglePassword(this)">Afficher</button>
-            </div>
-          </div>
-          <div class="msg" id="teacher-login-msg" role="status" aria-live="polite"></div>
-          <button class="btn btn-primary" type="submit">Accéder à mon espace <span aria-hidden="true">→</span></button>
-        </form>
-        <div class="demo-access">Les comptes enseignants sont créés par la direction dans le portail de gestion de l’établissement.</div>
-      </div>
-    </div>
-  `;
-}
-
-async function teacherPasswordMatches(password, account){
-  if (!window.crypto || !window.crypto.subtle) {
-    throw new Error('La vérification du compte nécessite un navigateur compatible et une page servie en HTTPS ou sur localhost.');
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
   }
-  if (!account.passwordHash || !account.passwordSalt) return false;
-  const salt = Uint8Array.from(atob(account.passwordSalt), char => char.charCodeAt(0));
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, key, 256);
-  return btoa(String.fromCharCode(...new Uint8Array(bits))) === account.passwordHash;
-}
 
-document.getElementById('teacher-overlay').addEventListener('submit', async e => {
-  if (e.target.id !== 'teacher-login-form') return;
-  e.preventDefault();
-  const form = e.target;
-  const email = form.elements.namedItem('email').value.trim().toLowerCase();
-  const password = form.elements.namedItem('password').value;
-  const msg = form.querySelector('#teacher-login-msg');
-  const account = DB.gestionComptes.find(item =>
-    String(item.email || '').toLowerCase() === email &&
-    item.actif !== false &&
-    TEACHER_ROLES.includes(item.role)
-  );
-  try {
-    if (!account || !(await teacherPasswordMatches(password, account))) {
-      msg.className = 'msg err';
-      msg.textContent = 'Adresse e-mail ou mot de passe incorrect, ou compte professeur inactif.';
+  function dateLabel(value) {
+    if (!value) return "—";
+    const date = new Date(`${value}T00:00:00`);
+    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("fr-FR");
+  }
+
+  function money(value) {
+    return `${Number(value || 0).toLocaleString("fr-FR")} ${escapeHtml(db.config.devise || "FCFA")}`;
+  }
+
+  function initials(name) {
+    return String(name || "Étoile").split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
+  }
+
+  function notify(message, error = false) {
+    toast.textContent = message;
+    toast.style.background = error ? "#8e3428" : "#173d2b";
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+  }
+
+  function secureContextReady() {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("La création de comptes nécessite un navigateur compatible et une page servie en HTTPS ou sur localhost.");
+    }
+  }
+
+  function toBase64(bytes) {
+    return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  }
+
+  function fromBase64(value) {
+    return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+  }
+
+  async function hashPassword(password, saltBytes) {
+    secureContextReady();
+    const salt = saltBytes || crypto.getRandomValues(new Uint8Array(16));
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, key, 256);
+    return { passwordSalt: toBase64(salt), passwordHash: toBase64(bits) };
+  }
+
+  async function passwordMatches(password, account) {
+    if (!account.passwordHash || !account.passwordSalt) return false;
+    const result = await hashPassword(password, fromBase64(account.passwordSalt));
+    return result.passwordHash === account.passwordHash;
+  }
+
+  function availableModules() {
+    return permissions[user?.role] || [];
+  }
+
+  function canAccess(module) {
+    return availableModules().includes(module);
+  }
+
+  function canEdit(module) {
+    return (editPermissions[user?.role] || []).includes(module);
+  }
+
+  function activeAccounts() {
+    return db.gestionComptes.filter(account => account.actif !== false);
+  }
+
+  function accountById(id) {
+    return db.gestionComptes.find(account => String(account.id) === String(id));
+  }
+
+  function className(id) {
+    return db.classes.find(item => String(item.id) === String(id))?.nom || "Classe à attribuer";
+  }
+
+  function studentName(id) {
+    const student = db.eleves.find(item => String(item.id) === String(id));
+    return student ? `${student.prenoms} ${student.nom}` : "Élève supprimé";
+  }
+
+  function renderAuth() {
+    const firstSetup = db.gestionComptes.length === 0;
+    app.innerHTML = `
+      <div class="auth-wrap">
+        <section class="auth-visual">
+          <a class="brand" href="${PUBLIC_SITE_URL}">
+            <span class="brand-mark">★</span><span>Les Étoiles<small>Portail de gestion scolaire · Abidjan</small></span>
+          </a>
+          <div class="auth-copy">
+            <span class="auth-kicker">Organisation · Pédagogie · Réussite</span>
+            <h1>L’école bien organisée, chaque jour.</h1>
+            <p>Un espace unique pour piloter la vie scolaire, accompagner les équipes et suivre l’essentiel.</p>
+            <div class="auth-checks"><span>Suivi pédagogique et présences</span><span>Gestion des équipes et des admissions</span><span>Finances, planning et inventaire</span></div>
+          </div>
+          <p class="auth-foot">Espace de démonstration du Groupe Scolaire Les Étoiles.</p>
+        </section>
+        <section class="auth-panel">
+          <form class="auth-form" data-form="${firstSetup ? "setup" : "login"}">
+            <span class="eyebrow" style="color:var(--orange)">${firstSetup ? "Première configuration" : "Accès réservé à l’équipe"}</span>
+            <h2>${firstSetup ? "Créer le compte de direction" : "Bienvenue dans Gestion"}</h2>
+            <p>${firstSetup ? "Créez le compte propriétaire de l’établissement. Il pourra ensuite créer les comptes des autres membres." : "Connectez-vous avec le compte créé par la direction."}</p>
+            <div class="notice"><strong>Prototype local.</strong> Comptes et informations sont conservés dans ce navigateur uniquement. N’y enregistrez pas de données réelles d’élèves : il n’y a pas encore de serveur sécurisé ni de sauvegarde distante.</div>
+            ${firstSetup ? `
+              <div class="field"><label for="setup-name">Nom complet de la direction</label><input id="setup-name" name="name" autocomplete="name" required maxlength="100" placeholder="Ex. Aïcha Koné"></div>
+              <div class="field"><label for="setup-email">Adresse e-mail professionnelle</label><input id="setup-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="direction@ecole.ci"></div>
+              <div class="field"><label for="setup-password">Mot de passe (12 caractères minimum)</label><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="12" required></div>
+              <div class="field"><label for="setup-confirm">Confirmer le mot de passe</label><input id="setup-confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" required></div>
+              <button class="btn btn-primary btn-block" type="submit">Créer mon compte direction <span>→</span></button>
+            ` : `
+              <div class="field"><label for="login-email">Adresse e-mail</label><input id="login-email" name="email" type="email" autocomplete="username" required placeholder="direction@ecole.ci"></div>
+              <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+              <button class="btn btn-primary btn-block" type="submit">Se connecter <span>→</span></button>
+            `}
+            <p class="auth-footnote">Les comptes utilisent un dérivé PBKDF2 dans ce navigateur, mais cela ne constitue pas un système d’authentification sécurisé pour un établissement réel. Le site public et l’espace élève restent séparés.</p>
+          </form>
+        </section>
+      </div>`;
+  }
+
+  function moduleNav() {
+    let lastGroup = "";
+    return modules.filter(item => canAccess(item[0])).map(item => {
+      const heading = item[3] !== lastGroup ? `<div class="side-label">${escapeHtml(item[3])}</div>` : "";
+      lastGroup = item[3];
+      return `${heading}<button type="button" class="nav-item ${activeModule === item[0] ? "active" : ""}" data-nav="${item[0]}"><span class="nav-icon">${item[1]}</span>${escapeHtml(item[2])}</button>`;
+    }).join("");
+  }
+
+  function renderApp() {
+    if (!user) {
+      renderAuth();
       return;
     }
-    currentTeacher = account;
-    teacherNotice = null;
-    renderTeacherDashboard();
-  } catch (error) {
-    msg.className = 'msg err';
-    msg.textContent = error instanceof Error ? error.message : 'Impossible de vérifier ce compte.';
+    const module = modules.find(item => item[0] === activeModule);
+    app.innerHTML = `
+      <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+          <a class="brand" href="${PUBLIC_SITE_URL}"><span class="brand-mark">★</span><span>Les Étoiles<small>Gestion scolaire</small></span></a>
+          <nav class="side-nav" aria-label="Navigation principale">${moduleNav()}</nav>
+          <div class="sidebar-bottom">
+            <div class="profile-mini"><span class="avatar">${escapeHtml(initials(user.nom))}</span><span><strong>${escapeHtml(user.nom)}</strong><small>${escapeHtml(roleLabels[user.role] || user.role)}</small></span></div>
+            <button type="button" class="btn logout-btn" data-action="logout">↪ Se déconnecter</button>
+          </div>
+        </aside>
+        <section class="workspace">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button type="button" class="btn btn-soft mobile-menu" data-action="menu" aria-label="Ouvrir la navigation">☰</button>
+              <div><h1>${escapeHtml(module?.[2] || "Gestion")}</h1><p>${escapeHtml(db.config.ecole || "Groupe Scolaire Les Étoiles")} · ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div>
+            </div>
+            <div class="topbar-right"><span class="demo-chip">Données locales de démonstration</span><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">↗ Site public</a></div>
+          </header>
+          <main class="content">${renderModule()}</main>
+        </section>
+      </div>`;
   }
-});
 
-function renderTeacherDashboard(){
-  if (!currentTeacher) return;
-  const body = document.getElementById('teacher-body');
-  const oldClass = document.getElementById('teacher-class')?.value;
-  const oldSubject = document.getElementById('teacher-subject')?.value;
-  const oldPeriod = document.getElementById('teacher-period')?.value;
-  const oldType = document.getElementById('teacher-type')?.value;
-  const classId = DB.classes.some(item => String(item.id) === oldClass) ? oldClass : String(DB.classes[0]?.id || '');
-  const subjectId = DB.matieres.some(item => String(item.id) === oldSubject) ? oldSubject : String(DB.matieres[0]?.id || '');
-  const period = ['T1', 'T2', 'T3'].includes(oldPeriod) ? oldPeriod : 'T1';
-  const type = ['interro', 'devoir', 'compo'].includes(oldType) ? oldType : 'interro';
-  const students = DB.eleves.filter(item => String(item.classeId) === classId);
-  const studentRows = students.map(student => {
-    const scores = DB.notes
-      .filter(note => note.eleveId === student.id && note.matiereId === Number(subjectId) && note.periode === period && note.type === type)
-      .map(note => `${fmt(note.valeur)}/20`)
-      .join(' · ');
-    return `<article class="teacher-student-row">
-      <div><strong>${escapeHtml(student.prenoms)} ${escapeHtml(student.nom)}</strong><small class="teacher-history">${escapeHtml(student.matricule)}</small></div>
-      <div><form class="teacher-grade-form" data-student-id="${escapeHtml(student.id)}">
-        <input required name="valeur" type="number" min="0" max="20" step="0.25" inputmode="decimal" aria-label="Note sur 20 pour ${escapeHtml(student.prenoms)} ${escapeHtml(student.nom)}" placeholder="0–20" />
-        <button class="btn btn-primary" type="submit">Enregistrer</button>
-      </form><small class="teacher-history">Notes de ce type : ${scores || 'aucune'}</small></div>
-    </article>`;
-  }).join('');
-  const notice = teacherNotice
-    ? `<div class="teacher-notice ${teacherNotice.type}" role="${teacherNotice.type === 'err' ? 'alert' : 'status'}">${escapeHtml(teacherNotice.text)}</div>`
-    : '';
+  function pageHeading(title, detail, action = "") {
+    return `<div class="page-heading"><div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(detail)}</p></div>${action}</div>`;
+  }
 
-  body.innerHTML = `
-    <div class="teacher-shell">
-      <div class="teacher-topbar">
-        <div><h3>Bonjour ${escapeHtml(currentTeacher.nom)}</h3><p>Choisissez une classe et une évaluation pour saisir les notes.</p></div>
-        <button class="btn btn-ghost" type="button" onclick="logoutTeacher()">Se déconnecter</button>
+  function cardStat(label, value, icon, note = "") {
+    return `<article class="stat-card"><div class="stat-head"><span>${escapeHtml(label)}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${escapeHtml(value)}</div><div class="stat-foot">${escapeHtml(note)}</div></article>`;
+  }
+
+  function panel(title, content, detail = "") {
+    return `<section class="panel"><div class="panel-heading"><div><h3>${escapeHtml(title)}</h3>${detail ? `<p>${escapeHtml(detail)}</p>` : ""}</div></div>${content}</section>`;
+  }
+
+  function table(headers, rows, emptyText = "Aucune donnée enregistrée pour le moment.") {
+    return `<div class="table-wrap"><table><thead><tr>${headers.map(head => `<th>${escapeHtml(head)}</th>`).join("")}</tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}"><div class="empty-state">${escapeHtml(emptyText)}</div></td></tr>`}</tbody></table></div>`;
+  }
+
+  function formField(label, name, options = {}) {
+    const id = `field-${++fieldSequence}-${name}`;
+    const required = options.required === false ? "" : "required";
+    const cls = options.full ? " full" : "";
+    let input;
+    if (options.select) {
+      input = `<select id="${id}" name="${name}" ${required}>${options.options.map(item => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</option>`).join("")}</select>`;
+    } else if (options.textarea) {
+      input = `<textarea id="${id}" name="${name}" ${required} ${options.maxlength ? `maxlength="${options.maxlength}"` : ""}></textarea>`;
+    } else {
+      input = `<input id="${id}" name="${name}" type="${options.type || "text"}" ${required} ${options.min !== undefined ? `min="${options.min}"` : ""} ${options.max !== undefined ? `max="${options.max}"` : ""} ${options.step ? `step="${options.step}"` : ""} ${options.minlength ? `minlength="${options.minlength}"` : ""} ${options.maxlength ? `maxlength="${options.maxlength}"` : ""} ${options.value !== undefined ? `value="${escapeHtml(options.value)}"` : ""} ${options.placeholder ? `placeholder="${escapeHtml(options.placeholder)}"` : ""}>`;
+    }
+    return `<div class="field${cls}"><label for="${id}">${escapeHtml(label)}</label>${input}</div>`;
+  }
+
+  function formPanel(title, fields, formName, buttonLabel) {
+    return `<section class="panel form-panel"><div class="panel-heading"><div><h3>${escapeHtml(title)}</h3></div></div><form data-form="${formName}">${fields}<button class="btn btn-primary" type="submit">＋ ${escapeHtml(buttonLabel)}</button></form></section>`;
+  }
+
+  function actionButtons(type, id) {
+    if (!canEdit(activeModule)) return "—";
+    return `<div class="table-actions"><button class="icon-btn delete" type="button" title="Supprimer" aria-label="Supprimer" data-action="${type}-delete" data-id="${escapeHtml(id)}">×</button></div>`;
+  }
+
+  function renderModule() {
+    if (!canAccess(activeModule)) activeModule = "dashboard";
+    fieldSequence = 0;
+    const renderers = {
+      dashboard: renderDashboard, eleves: renderStudents, personnel: renderStaff,
+      classes: renderClasses, notes: renderGrades, assiduite: renderAttendance,
+      finances: renderFinance, planning: renderSchedule, admissions: renderAdmissions,
+      actualites: renderNews, inventaire: renderInventory, sauvegarde: renderBackup
+    };
+    return (renderers[activeModule] || renderDashboard)();
+  }
+
+  function renderDashboard() {
+    const todayAbsences = db.absences.filter(item => item.date === today).length;
+    const pendingAdmissions = db.preinscriptions.filter(item => item.statut !== "Acceptée" && item.statut !== "Refusée").length;
+    const paid = db.paiements.reduce((sum, item) => sum + Number(item.montant || 0), 0);
+    const due = db.depenses.reduce((sum, item) => sum + Number(item.montant || 0), 0);
+    const recent = [...db.actualites].slice(0, 4).map(item => `<div class="timeline-item"><span class="timeline-dot"></span><div><strong>${escapeHtml(item.titre)}</strong><small>${dateLabel(item.date)} · ${escapeHtml(item.resume)}</small></div></div>`).join("") || `<div class="empty-state">Publiez une première information pour la communauté scolaire.</div>`;
+    const quick = [
+      ["eleves", "♙", "Ajouter un élève"], ["notes", "✎", "Saisir des notes"],
+      ["assiduite", "◷", "Noter une absence"], ["finances", "◈", "Enregistrer un paiement"],
+      ["admissions", "↗", "Traiter les admissions"], ["personnel", "♧", "Créer un compte équipe"]
+    ].filter(item => canAccess(item[0]) && canEdit(item[0])).map(item => `<button class="quick-action" data-nav="${item[0]}"><span>${item[1]}</span>${item[2]}</button>`).join("");
+    return `
+      <div class="welcome-banner"><div><span class="eyebrow">Bonjour ${escapeHtml(user.nom.split(" ")[0])} · ${escapeHtml(roleLabels[user.role] || "")}</span><h2>Une école bien organisée, c’est une équipe qui avance.</h2><p>Voici les repères clés de votre établissement pour la journée.</p></div><a class="btn btn-orange" href="${PUBLIC_SITE_URL}">Voir le site public ↗</a></div>
+      <div class="stats-grid">
+        ${cardStat("Élèves inscrits", db.eleves.length, "♙", `${db.classes.length} classes configurées`)}
+        ${cardStat("Membres de l’équipe", activeAccounts().length, "♧", "Comptes actifs dans le portail")}
+        ${cardStat("Absences aujourd’hui", todayAbsences, "◷", `${db.absences.length} enregistrement(s) au total`)}
+        ${cardStat("Admissions en attente", pendingAdmissions, "↗", "Dossiers à examiner")}
       </div>
-      ${notice}
-      <div class="teacher-controls">
-        <div class="field"><label for="teacher-class">Classe</label><select id="teacher-class" onchange="renderTeacherDashboard()">${DB.classes.map(item => `<option value="${escapeHtml(item.id)}" ${String(item.id) === classId ? 'selected' : ''}>${escapeHtml(item.nom)}</option>`).join('') || '<option value="">Aucune classe</option>'}</select></div>
-        <div class="field"><label for="teacher-subject">Matière</label><select id="teacher-subject" onchange="renderTeacherDashboard()">${DB.matieres.map(item => `<option value="${escapeHtml(item.id)}" ${String(item.id) === subjectId ? 'selected' : ''}>${escapeHtml(item.nom)}</option>`).join('') || '<option value="">Aucune matière</option>'}</select></div>
-        <div class="field"><label for="teacher-period">Trimestre</label><select id="teacher-period" onchange="renderTeacherDashboard()">
-          <option value="T1" ${period === 'T1' ? 'selected' : ''}>Trimestre 1</option>
-          <option value="T2" ${period === 'T2' ? 'selected' : ''}>Trimestre 2</option>
-          <option value="T3" ${period === 'T3' ? 'selected' : ''}>Trimestre 3</option>
-        </select></div>
-        <div class="field"><label for="teacher-type">Évaluation</label><select id="teacher-type" onchange="renderTeacherDashboard()">
-          <option value="interro" ${type === 'interro' ? 'selected' : ''}>Interrogation ×1</option>
-          <option value="devoir" ${type === 'devoir' ? 'selected' : ''}>Devoir ×2</option>
-          <option value="compo" ${type === 'compo' ? 'selected' : ''}>Composition ×3</option>
-        </select></div>
+      <div class="dashboard-grid">
+        ${panel("Raccourcis", `<div class="quick-grid">${quick || `<p class="empty-state">Aucun raccourci disponible pour ce profil.</p>`}</div>`, "Les tâches courantes de la vie scolaire")}
+        ${panel("Vie de l’établissement", `<div class="timeline">${recent}</div>`, "Actualités récentes")}
       </div>
-      <p class="mini">Les notes acceptées vont de 0 à 20, par quart de point. Les moyennes sont recalculées automatiquement.</p>
-      <div class="teacher-student-list">${studentRows || '<p class="mini">Aucun élève n’est inscrit dans cette classe.</p>'}</div>
-    </div>
-  `;
-}
+      <div style="height:1rem"></div>
+      <div class="dashboard-grid">
+        ${panel("Point financier", `<div class="list-item"><span>Encaissements enregistrés</span><strong class="amount-positive">${money(paid)}</strong></div><div class="list-item"><span>Dépenses enregistrées</span><strong class="amount-negative">${money(due)}</strong></div><div class="list-item"><span>Solde de la période</span><strong>${money(paid - due)}</strong></div>`, "Totaux indicatifs à partir des mouvements saisis")}
+        ${panel("À garder en tête", `<div class="warning-banner" style="margin:0">Cette version est une maquette locale. Les données ne sont pas partagées avec les autres appareils et ne doivent pas remplacer un vrai système scolaire sécurisé.</div>`)}
+      </div>`;
+  }
 
-document.getElementById('teacher-overlay').addEventListener('submit', e => {
-  if (!e.target.matches('.teacher-grade-form')) return;
-  e.preventDefault();
-  if (!currentTeacher || !TEACHER_ROLES.includes(currentTeacher.role)) {
-    teacherNotice = { type: 'err', text: 'Votre compte n’est pas autorisé à saisir des notes.' };
-    return renderTeacherDashboard();
+  function renderStudents() {
+    const classes = db.classes.map(item => ({ value: String(item.id), label: item.nom }));
+    const rows = db.eleves.map(item => `<tr><td><strong>${escapeHtml(item.matricule || "—")}</strong></td><td>${escapeHtml(item.prenoms)} ${escapeHtml(item.nom)}</td><td>${escapeHtml(className(item.classeId))}</td><td>${dateLabel(item.dateNaissance)}</td><td>${escapeHtml(item.parent || "—")}</td><td>${escapeHtml(item.tel || "—")}</td><td>${actionButtons("student", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Gestion des élèves", "Dossiers, classes et coordonnées des familles.", canEdit("eleves") ? `<button class="btn btn-soft" data-action="export-students">⇩ Exporter CSV</button>` : "")}
+      ${canEdit("eleves") ? formPanel("Créer un dossier élève", `${formField("Nom", "nom")}${formField("Prénoms", "prenoms")}${formField("Classe", "classeId", { select: true, options: classes })}${formField("Date de naissance", "dateNaissance", { type: "date", required: false })}${formField("Nom du parent / tuteur", "parent", { required: false })}${formField("Téléphone du parent", "tel", { type: "tel", required: false })}${formField("Sexe", "sexe", { select: true, options: [{value:"F",label:"Fille"},{value:"M",label:"Garçon"}] })}${formField("Mot de passe initial de l’espace élève", "studentPassword", { type: "password", minlength: 6, maxlength: 80 })}`, "student-create", "Créer l’élève") : ""}
+      ${panel("Liste des élèves", `${table(["Matricule", "Élève", "Classe", "Naissance", "Parent / tuteur", "Téléphone", "Action"], rows, "Créez les classes, puis ajoutez les élèves.")}`, `${db.eleves.length} dossier(s)`)}`;
   }
-  const form = e.target;
-  const studentId = Number(form.dataset.studentId);
-  const classId = Number(document.getElementById('teacher-class').value);
-  const subjectId = Number(document.getElementById('teacher-subject').value);
-  const period = document.getElementById('teacher-period').value;
-  const type = document.getElementById('teacher-type').value;
-  const rawValue = form.elements.namedItem('valeur').value;
-  const value = Number(rawValue);
-  const student = DB.eleves.find(item => item.id === studentId && item.classeId === classId);
-  const subject = DB.matieres.find(item => item.id === subjectId);
-  if (!student || !subject || !['T1', 'T2', 'T3'].includes(period) || !['interro', 'devoir', 'compo'].includes(type)) {
-    teacherNotice = { type: 'err', text: 'La classe, l’élève, la matière ou la période sélectionnée est invalide.' };
-    return renderTeacherDashboard();
-  }
-  if (rawValue === '' || !Number.isFinite(value) || value < 0 || value > 20 || Math.abs(value * 4 - Math.round(value * 4)) > 1e-8) {
-    teacherNotice = { type: 'err', text: 'Saisissez une note comprise entre 0 et 20, par quart de point.' };
-    return renderTeacherDashboard();
-  }
-  const nextId = DB.notes.reduce((max, note) => Math.max(max, Number(note.id) || 0), 0) + 1;
-  const note = {
-    id: nextId,
-    eleveId: student.id,
-    matiereId: subject.id,
-    periode: period,
-    type: type,
-    valeur: value,
-    saisiPar: currentTeacher.nom,
-    saisiLe: new Date().toISOString()
-  };
-  DB.notes.push(note);
-  try {
-    saveDB(DB);
-  } catch (error) {
-    DB.notes.pop();
-    teacherNotice = { type: 'err', text: error instanceof Error ? `La note n’a pas été enregistrée : ${error.message}` : 'La note n’a pas pu être enregistrée.' };
-    return renderTeacherDashboard();
-  }
-  teacherNotice = { type: 'ok', text: `Note de ${student.prenoms} ${student.nom} enregistrée.` };
-  renderTeacherDashboard();
-});
 
-function logoutTeacher(){
-  currentTeacher = null;
-  teacherNotice = null;
-  document.getElementById('teacher-body').innerHTML = teacherLoginFormHtml();
-}
+  function renderStaff() {
+    const rows = db.gestionComptes.map(account => `<tr><td><strong>${escapeHtml(account.nom)}</strong><br><small>${escapeHtml(account.email)}</small></td><td>${escapeHtml(roleLabels[account.role] || account.role)}</td><td><span class="badge ${account.actif === false ? "gray" : ""}">${account.actif === false ? "Suspendu" : "Actif"}</span></td><td>${account.role === "direction" ? `<span class="badge orange">Propriétaire</span>` : `<div class="table-actions"><button class="btn btn-soft" type="button" data-action="account-toggle" data-id="${escapeHtml(account.id)}">${account.actif === false ? "Réactiver" : "Suspendre"}</button></div>`}</td></tr>`).join("");
+    return `${pageHeading("Équipe & comptes d’accès", "Créez un accès individuel pour chaque membre. Évitez les comptes partagés.", `<span class="badge">${activeAccounts().length} accès actifs</span>`)}
+      ${user.role === "direction" ? formPanel("Créer un compte membre", `${formField("Nom complet", "name")}${formField("Adresse e-mail", "email", { type: "email" })}${formField("Fonction", "role", { select: true, options: Object.entries(roleLabels).filter(([role]) => role !== "direction").map(([value,label]) => ({ value, label })) })}${formField("Mot de passe initial (12 caractères minimum)", "password", { type: "password", minlength: 12 })}`, "staff-create", "Créer le compte") : `<div class="warning-banner">Seule la direction peut créer ou suspendre des comptes de l’équipe.</div>`}
+      ${panel("Comptes de l’établissement", table(["Membre", "Fonction", "État", "Accès"], rows, "Le compte de direction est créé lors de la première configuration."), "Les mots de passe ne sont pas affichés.")}`;
+  }
 
-/* =========================================================
-   FORMULAIRES PUBLICS
-   ========================================================= */
-document.getElementById('preinscription-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const msg = document.getElementById('preinsc-msg');
-  const form = e.target;
-  const data = new FormData(form);
-  DB.preinscriptions = Array.isArray(DB.preinscriptions) ? DB.preinscriptions : [];
-  DB.preinscriptions.push({
-    id: Date.now(),
-    nom: data.get('nom'),
-    prenoms: data.get('prenoms'),
-    dateNaissance: data.get('naissance'),
-    sexe: data.get('sexe'),
-    niveau: data.get('niveau'),
-    etab: data.get('etab'),
-    parent: data.get('parent'),
-    tel: data.get('tel'),
-    email: data.get('email'),
-    message: data.get('message'),
-    dateCreation: new Date().toISOString().slice(0,10),
-    statut: 'À étudier'
+  function renderClasses() {
+    const classRows = db.classes.map(item => `<tr><td><strong>${escapeHtml(item.nom)}</strong></td><td>${escapeHtml(item.niveau || "—")}</td><td>${escapeHtml(item.prof || "À attribuer")}</td><td>${db.eleves.filter(student => String(student.classeId) === String(item.id)).length}</td><td>${actionButtons("class", item.id)}</td></tr>`).join("");
+    const subjectRows = db.matieres.map(item => `<tr><td><strong>${escapeHtml(item.nom)}</strong></td><td>${escapeHtml(item.coef)}</td><td>${actionButtons("subject", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Classes & matières", "Structurez les niveaux, les groupes et les matières de l’établissement.")}
+      <div class="dashboard-grid" style="align-items:start">
+        <div>${canEdit("classes") ? formPanel("Créer une classe", `${formField("Nom de la classe", "nom", { placeholder: "Ex. 5e A" })}${formField("Niveau", "niveau", { placeholder: "Ex. 5e" })}${formField("Professeur principal", "prof", { required: false })}`, "class-create", "Ajouter la classe") : ""}${panel("Classes enregistrées", table(["Classe", "Niveau", "Professeur principal", "Effectif", "Action"], classRows))}</div>
+        <div>${canEdit("classes") ? formPanel("Ajouter une matière", `${formField("Nom de la matière", "nom")}${formField("Coefficient", "coef", { type: "number", min: 1, max: 20, value: 1 })}`, "subject-create", "Ajouter la matière") : ""}${panel("Matières", table(["Matière", "Coefficient", "Action"], subjectRows))}</div>
+      </div>`;
+  }
+
+  function renderGrades() {
+    const students = db.eleves.map(student => ({ value: String(student.id), label: `${student.prenoms} ${student.nom} · ${student.matricule}` }));
+    const subjects = db.matieres.map(subject => ({ value: String(subject.id), label: subject.nom }));
+    const noteRows = [...db.notes].slice(-80).reverse().map(note => {
+      const subject = db.matieres.find(item => String(item.id) === String(note.matiereId));
+      return `<tr><td>${dateLabel(note.saisiLe?.slice(0,10) || note.date)}</td><td><strong>${escapeHtml(studentName(note.eleveId))}</strong></td><td>${escapeHtml(subject?.nom || "Matière")}</td><td>${escapeHtml(note.periode || "—")}</td><td>${escapeHtml(note.type || "—")}</td><td>${Number(note.valeur).toLocaleString("fr-FR")}/20</td></tr>`;
+    }).join("");
+    const publicationControls = ["T1","T2","T3"].map(period => `<button class="btn btn-soft" data-action="toggle-results" data-period="${period}">${period} · ${db.publications[period] ? "Publié" : "Non publié"}</button>`).join(" ");
+    return `${pageHeading("Notes & résultats", "Saisissez les évaluations et publiez les résultats par trimestre.", user.role === "direction" ? `<div class="table-actions">${publicationControls}</div>` : "")}
+      ${canEdit("notes") ? formPanel("Saisir une note", `${formField("Élève", "eleveId", { select: true, options: students })}${formField("Matière", "matiereId", { select: true, options: subjects })}${formField("Trimestre", "periode", { select: true, options: [{value:"T1",label:"Trimestre 1"},{value:"T2",label:"Trimestre 2"},{value:"T3",label:"Trimestre 3"}] })}${formField("Type d’évaluation", "type", { select: true, options: [{value:"interro",label:"Interrogation ×1"},{value:"devoir",label:"Devoir ×2"},{value:"compo",label:"Composition ×3"}] })}${formField("Note sur 20", "valeur", { type: "number", min: 0, max: 20, step: .25 })}`, "grade-create", "Enregistrer la note") : ""}
+      ${panel("Dernières notes saisies", table(["Date", "Élève", "Matière", "Période", "Évaluation", "Résultat"], noteRows, "Ajoutez des matières et des élèves avant la saisie des notes."), `${db.notes.length} note(s) au total`)}`;
+  }
+
+  function renderAttendance() {
+    const students = db.eleves.map(student => ({ value: String(student.id), label: `${student.prenoms} ${student.nom} · ${className(student.classeId)}` }));
+    const rows = [...db.absences].reverse().map(item => `<tr><td>${dateLabel(item.date)}</td><td><strong>${escapeHtml(studentName(item.eleveId))}</strong></td><td>${escapeHtml(item.motif || "—")}</td><td><span class="badge ${item.justifiee ? "" : "orange"}">${item.justifiee ? "Justifiée" : "À justifier"}</span></td><td>${actionButtons("absence", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Présences & absences", "Suivez l’assiduité et conservez le motif de chaque absence.")}
+      ${canEdit("assiduite") ? formPanel("Enregistrer une absence", `${formField("Élève", "eleveId", { select: true, options: students })}${formField("Date", "date", { type: "date", value: today })}${formField("Motif", "motif", { maxlength: 160 })}${formField("Statut", "justifiee", { select: true, options: [{value:"false",label:"À justifier"},{value:"true",label:"Justifiée"}] })}`, "absence-create", "Enregistrer l’absence") : ""}
+      ${panel("Registre des absences", table(["Date", "Élève", "Motif", "État", "Action"], rows), `${db.absences.length} absence(s) enregistrée(s)`)}`;
+  }
+
+  function renderFinance() {
+    const students = db.eleves.map(student => ({ value: String(student.id), label: `${student.prenoms} ${student.nom} · ${student.matricule}` }));
+    const paymentTotal = db.paiements.reduce((sum, item) => sum + Number(item.montant || 0), 0);
+    const expenseTotal = db.depenses.reduce((sum, item) => sum + Number(item.montant || 0), 0);
+    const payments = [...db.paiements].reverse().map(item => `<tr><td>${dateLabel(item.date)}</td><td><strong>${escapeHtml(studentName(item.eleveId))}</strong></td><td>${escapeHtml(item.tranche || "Frais scolaires")}</td><td>${escapeHtml(item.mode || "—")}</td><td class="amount-positive">+ ${money(item.montant)}</td><td>${actionButtons("payment", item.id)}</td></tr>`).join("");
+    const expenses = [...db.depenses].reverse().map(item => `<tr><td>${dateLabel(item.date)}</td><td><strong>${escapeHtml(item.libelle)}</strong></td><td>${escapeHtml(item.categorie || "—")}</td><td class="amount-negative">− ${money(item.montant)}</td><td>${actionButtons("expense", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Finances & caisse", "Suivez les frais scolaires, paiements reçus et dépenses de fonctionnement.")}
+      <div class="stats-grid">${cardStat("Paiements reçus", money(paymentTotal), "↙", `${db.paiements.length} opération(s)`)}${cardStat("Dépenses", money(expenseTotal), "↗", `${db.depenses.length} opération(s)`)}${cardStat("Solde suivi", money(paymentTotal - expenseTotal), "◈", "Encaissements moins dépenses")}${cardStat("Frais annuels indicatifs", money(db.config.fraisScolarite), "▣", "À confirmer par l’établissement")}</div>
+      <div class="dashboard-grid" style="align-items:start">
+        <div>${canEdit("finances") ? formPanel("Enregistrer un paiement", `${formField("Élève", "eleveId", { select: true, options: students })}${formField("Montant", "montant", { type: "number", min: 1, step: 1 })}${formField("Date", "date", { type: "date", value: today })}${formField("Tranche / motif", "tranche", { placeholder: "Ex. Inscription, 1er versement" })}${formField("Mode de paiement", "mode", { select: true, options: [{value:"Espèces",label:"Espèces"},{value:"Mobile Money",label:"Mobile Money"},{value:"Virement",label:"Virement"},{value:"Chèque",label:"Chèque"}] })}`, "payment-create", "Ajouter le paiement") : ""}
+        ${panel("Encaissements récents", table(["Date", "Élève", "Objet", "Mode", "Montant", "Action"], payments))}</div>
+        <div>${canEdit("finances") ? formPanel("Enregistrer une dépense", `${formField("Libellé", "libelle")}${formField("Catégorie", "categorie", { placeholder: "Ex. Fournitures" })}${formField("Montant", "montant", { type: "number", min: 1, step: 1 })}${formField("Date", "date", { type: "date", value: today })}`, "expense-create", "Ajouter la dépense") : ""}
+        ${panel("Dépenses récentes", table(["Date", "Libellé", "Catégorie", "Montant", "Action"], expenses))}</div>
+      </div>`;
+  }
+
+  function renderSchedule() {
+    const teachers = activeAccounts().filter(account => account.role === "enseignant").map(account => ({ value: account.nom, label: account.nom }));
+    const rows = [...db.emplois].sort((a,b) => `${a.jour}${a.debut}`.localeCompare(`${b.jour}${b.debut}`)).map(item => `<tr><td><strong>${escapeHtml(item.jour)}</strong></td><td>${escapeHtml(item.debut)} – ${escapeHtml(item.fin)}</td><td>${escapeHtml(item.classe || "—")}</td><td>${escapeHtml(item.matiere || "—")}</td><td>${escapeHtml(item.prof || "—")}</td><td>${actionButtons("schedule", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Emploi du temps", "Centralisez les cours, horaires, classes et enseignants.")}
+      ${canEdit("planning") ? formPanel("Ajouter un créneau", `${formField("Jour", "jour", { select: true, options: ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"].map(day => ({value:day,label:day})) })}${formField("Heure de début", "debut", { type: "time" })}${formField("Heure de fin", "fin", { type: "time" })}${formField("Classe", "classe", { select: true, options: db.classes.map(item => ({value:item.nom,label:item.nom})) })}${formField("Matière", "matiere", { select: true, options: db.matieres.map(item => ({value:item.nom,label:item.nom})) })}${teachers.length ? formField("Enseignant", "prof", { select: true, options: teachers }) : formField("Enseignant", "prof", { required: false, placeholder: "À attribuer" })}`, "schedule-create", "Ajouter le créneau") : ""}
+      ${panel("Créneaux de cours", table(["Jour", "Horaire", "Classe", "Matière", "Enseignant", "Action"], rows), `${db.emplois.length} créneau(x)`)}`;
+  }
+
+  function renderAdmissions() {
+    const rows = [...db.preinscriptions].reverse().map(item => `<tr><td><strong>${escapeHtml(item.prenoms)} ${escapeHtml(item.nom)}</strong></td><td>${escapeHtml(item.niveau || "—")}</td><td>${escapeHtml(item.parent || "—")}<br>${escapeHtml(item.tel || "")}</td><td>${dateLabel(item.dateCreation || item.date)}</td><td><select aria-label="Statut du dossier" data-admission-status="${escapeHtml(item.id)}" ${canEdit("admissions") ? "" : "disabled"}>${["À étudier","Contacté","Acceptée","Refusée"].map(status => `<option ${item.statut === status ? "selected" : ""}>${status}</option>`).join("")}</select></td><td>${actionButtons("admission", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Préinscriptions & admissions", "Examinez les dossiers soumis depuis le site public et suivez leur traitement.", `<span class="badge orange">${db.preinscriptions.filter(item => item.statut !== "Acceptée" && item.statut !== "Refusée").length} à traiter</span>`)}
+      <div class="warning-banner">Les demandes ne sont visibles ici que dans le même navigateur et sur la même origine que le site public. Aucun transfert vers le secrétariat n’est effectué en ligne.</div>
+      ${panel("Dossiers reçus", table(["Candidat", "Niveau", "Responsable", "Date", "Suivi du dossier", "Action"], rows, "Aucune préinscription enregistrée. Les formulaires locaux du site public apparaîtront ici."), `${db.preinscriptions.length} dossier(s)`)}`;
+  }
+
+  function renderNews() {
+    const rows = [...db.actualites].reverse().map(item => `<tr><td><strong>${escapeHtml(item.titre)}</strong><br><small>${escapeHtml(item.resume)}</small></td><td>${dateLabel(item.date)}</td><td>${actionButtons("news", item.id)}</td></tr>`).join("");
+    return `${pageHeading("Actualités & communication", "Publiez des informations visibles sur le site officiel de l’établissement.")}
+      ${canEdit("actualites") ? formPanel("Publier une actualité", `${formField("Titre", "titre")}${formField("Date", "date", { type: "date", value: today })}${formField("Résumé", "resume", { full: true })}${formField("Contenu détaillé", "contenu", { textarea: true, required: false, full: true, maxlength: 2000 })}`, "news-create", "Publier") : ""}
+      ${panel("Actualités publiées", table(["Information", "Date", "Action"], rows))}`;
+  }
+
+  function renderInventory() {
+    const rows = db.materiel.map(item => `<tr><td><strong>${escapeHtml(item.nom)}</strong></td><td>${escapeHtml(item.categorie || "—")}</td><td>${escapeHtml(item.quantite)}</td><td>${escapeHtml(item.etat || "En service")}</td><td><div class="table-actions"><button class="icon-btn" title="Ajouter une unité" aria-label="Ajouter une unité" data-action="stock-increase" data-id="${escapeHtml(item.id)}">＋</button><button class="icon-btn delete" title="Retirer une unité" aria-label="Retirer une unité" data-action="stock-decrease" data-id="${escapeHtml(item.id)}">−</button>${actionButtons("inventory", item.id)}</div></td></tr>`).join("");
+    return `${pageHeading("Matériel & stocks", "Inventoriez les équipements et suivez les quantités disponibles.")}
+      ${canEdit("inventaire") ? formPanel("Ajouter un équipement", `${formField("Désignation", "nom")}${formField("Catégorie", "categorie", { placeholder: "Ex. Informatique, sport" })}${formField("Quantité initiale", "quantite", { type: "number", min: 0, step: 1 })}${formField("État", "etat", { select: true, options: [{value:"En service",label:"En service"},{value:"À réparer",label:"À réparer"},{value:"Hors service",label:"Hors service"}] })}`, "inventory-create", "Ajouter au stock") : ""}
+      ${panel("Inventaire", table(["Équipement", "Catégorie", "Quantité", "État", "Actions"], rows))}`;
+  }
+
+  function renderBackup() {
+    return `${pageHeading("Paramètres & sauvegarde", "Consultez les paramètres de l’école et exportez une copie de vos données.")}
+      <div class="warning-banner">Les exports peuvent contenir des renseignements personnels. Conservez-les sur un support protégé et n’importez que des fichiers JSON de confiance.</div>
+      <div class="dashboard-grid" style="align-items:start">
+        ${panel("Informations de l’établissement", `<form data-form="settings">
+          ${formField("Nom de l’établissement", "ecole", { value: db.config.ecole || "" })}
+          ${formField("Ville", "ville", { value: db.config.ville || "" })}
+          ${formField("Devise", "devise", { value: db.config.devise || "FCFA" })}
+          ${formField("Frais annuels indicatifs", "fraisScolarite", { type: "number", min: 0, value: Number(db.config.fraisScolarite || 0) })}
+          <button class="btn btn-primary" type="submit">Enregistrer</button>
+        </form>`)}
+        ${panel("Sauvegarde des données", `<p style="color:var(--muted);font-size:.82rem;line-height:1.6">Exportez les données de démonstration ou restaurez une sauvegarde JSON valide. L’import remplace les données locales actuelles.</p>
+          <div class="inline-form"><button type="button" class="btn btn-primary" data-action="export-data">⇩ Exporter le fichier JSON</button><label class="btn btn-soft">Importer un fichier<input class="file-input" type="file" accept="application/json,.json" data-action="import-data"></label></div>
+          <div id="backup-message" class="inline-message" role="status" aria-live="polite"></div>`)}
+      </div>
+      <div style="height:1rem"></div>
+      ${panel("Comptes de gestion", `<div class="list-item"><span>Comptes enregistrés</span><strong>${db.gestionComptes.length}</strong></div><div class="list-item"><span>Votre rôle</span><strong>${escapeHtml(roleLabels[user.role] || user.role)}</strong></div><p style="color:var(--muted);font-size:.78rem;line-height:1.6">Les comptes sont limités à ce navigateur. Pour la production, il faut un serveur d’authentification, des autorisations vérifiées côté serveur, une base de données sécurisée et des sauvegardes fiables.</p>`)}`;
+  }
+
+  function nextStudentNumber() {
+    const year = new Date().getFullYear();
+    const suffixes = db.eleves.map(item => Number(String(item.matricule || "").split("-").pop())).filter(Number.isFinite);
+    return `${year}-${String(Math.max(0, ...suffixes) + 1).padStart(4, "0")}`;
+  }
+
+  function fieldValue(form, name) {
+    return String(new FormData(form).get(name) || "").trim();
+  }
+
+  function saveAndRender(message) {
+    try {
+      saveDB();
+      renderApp();
+      notify(message);
+    } catch (error) {
+      notify(`Modification non sauvegardée : ${error instanceof Error ? error.message : "espace de stockage indisponible"}`, true);
+    }
+  }
+
+  function setError(form, message) {
+    const notice = form.querySelector(".form-error");
+    if (notice) {
+      notice.textContent = message;
+      notice.hidden = false;
+      return;
+    }
+    const element = document.createElement("p");
+    element.className = "notice form-error";
+    element.setAttribute("role", "alert");
+    element.textContent = message;
+    form.prepend(element);
+  }
+
+  async function handleSubmit(event) {
+    const form = event.target.closest("form[data-form]");
+    if (!form) return;
+    event.preventDefault();
+    const kind = form.dataset.form;
+    try {
+      if (kind === "setup") {
+        secureContextReady();
+        const name = fieldValue(form, "name");
+        const email = fieldValue(form, "email").toLowerCase();
+        const password = fieldValue(form, "password");
+        if (password !== fieldValue(form, "confirm")) throw new Error("Les deux mots de passe ne correspondent pas.");
+        const credentials = await hashPassword(password);
+        const owner = { id: Date.now(), nom: name, email, role: "direction", actif: true, ...credentials };
+        db.gestionComptes.push(owner);
+        saveDB();
+        user = owner;
+        sessionStorage.setItem(SESSION_KEY, String(owner.id));
+        activeModule = "dashboard";
+        renderApp();
+        notify("Le compte de direction a été créé.");
+        return;
+      }
+      if (kind === "login") {
+        secureContextReady();
+        const email = fieldValue(form, "email").toLowerCase();
+        const account = db.gestionComptes.find(item => String(item.email || "").toLowerCase() === email && item.actif !== false);
+        if (!account || !(await passwordMatches(fieldValue(form, "password"), account))) {
+          throw new Error("E-mail ou mot de passe incorrect, ou compte suspendu.");
+        }
+        user = account;
+        sessionStorage.setItem(SESSION_KEY, String(account.id));
+        activeModule = "dashboard";
+        renderApp();
+        notify(`Bienvenue, ${account.nom}.`);
+        return;
+      }
+      if (!user) throw new Error("Connectez-vous pour effectuer cette action.");
+      const requiredModule = {
+        "student-create": "eleves", "class-create": "classes", "subject-create": "classes",
+        "grade-create": "notes", "absence-create": "assiduite", "payment-create": "finances",
+        "expense-create": "finances", "schedule-create": "planning", "news-create": "actualites",
+        "inventory-create": "inventaire", settings: "sauvegarde"
+      }[kind];
+      if (requiredModule && !canEdit(requiredModule)) throw new Error("Votre profil ne dispose pas des droits nécessaires à cette action.");
+      if (kind === "staff-create") {
+        if (user.role !== "direction") throw new Error("Seule la direction peut créer des comptes.");
+        secureContextReady();
+        const name = fieldValue(form, "name");
+        const email = fieldValue(form, "email").toLowerCase();
+        if (db.gestionComptes.some(account => String(account.email || "").toLowerCase() === email)) throw new Error("Un compte utilise déjà cette adresse e-mail.");
+        const credentials = await hashPassword(fieldValue(form, "password"));
+        db.gestionComptes.push({ id: Date.now(), nom: name, email, role: fieldValue(form, "role"), actif: true, ...credentials });
+        saveAndRender("Le compte membre a été créé.");
+        return;
+      }
+      if (kind === "student-create") {
+        const classeId = fieldValue(form, "classeId");
+        if (!db.classes.some(item => String(item.id) === classeId)) throw new Error("Créez ou sélectionnez une classe valide.");
+        const student = {
+          id: Date.now(), matricule: nextStudentNumber(), nom: fieldValue(form, "nom"),
+          prenoms: fieldValue(form, "prenoms"), sexe: fieldValue(form, "sexe"), classeId: Number(classeId),
+          dateNaissance: fieldValue(form, "dateNaissance"), parent: fieldValue(form, "parent"),
+          tel: fieldValue(form, "tel"), motDePasse: fieldValue(form, "studentPassword")
+        };
+        db.eleves.push(student);
+        saveAndRender(`Dossier créé. Matricule élève : ${student.matricule}.`);
+        return;
+      }
+      if (kind === "class-create") {
+        db.classes.push({ id: Date.now(), nom: fieldValue(form, "nom"), niveau: fieldValue(form, "niveau"), prof: fieldValue(form, "prof") });
+        saveAndRender("La classe a été ajoutée.");
+        return;
+      }
+      if (kind === "subject-create") {
+        db.matieres.push({ id: Date.now(), nom: fieldValue(form, "nom"), coef: Number(fieldValue(form, "coef")) });
+        saveAndRender("La matière a été ajoutée.");
+        return;
+      }
+      if (kind === "grade-create") {
+        const student = db.eleves.find(item => String(item.id) === fieldValue(form, "eleveId"));
+        const subject = db.matieres.find(item => String(item.id) === fieldValue(form, "matiereId"));
+        if (!student || !subject) throw new Error("Sélectionnez un élève et une matière valides.");
+        const value = Number(fieldValue(form, "valeur"));
+        if (!Number.isFinite(value) || value < 0 || value > 20) throw new Error("La note doit être comprise entre 0 et 20.");
+        db.notes.push({ id: Date.now(), eleveId: student.id, matiereId: subject.id, periode: fieldValue(form, "periode"), type: fieldValue(form, "type"), valeur: value, saisiPar: user.nom, saisiLe: new Date().toISOString() });
+        saveAndRender("La note a été enregistrée.");
+        return;
+      }
+      if (kind === "absence-create") {
+        db.absences.push({ id: Date.now(), eleveId: Number(fieldValue(form, "eleveId")), date: fieldValue(form, "date"), motif: fieldValue(form, "motif"), justifiee: fieldValue(form, "justifiee") === "true" });
+        saveAndRender("L’absence a été inscrite au registre.");
+        return;
+      }
+      if (kind === "payment-create") {
+        db.paiements.push({ id: Date.now(), eleveId: Number(fieldValue(form, "eleveId")), montant: Number(fieldValue(form, "montant")), tranche: fieldValue(form, "tranche"), date: fieldValue(form, "date"), mode: fieldValue(form, "mode") });
+        saveAndRender("Le paiement a été enregistré.");
+        return;
+      }
+      if (kind === "expense-create") {
+        db.depenses.push({ id: Date.now(), libelle: fieldValue(form, "libelle"), categorie: fieldValue(form, "categorie"), montant: Number(fieldValue(form, "montant")), date: fieldValue(form, "date") });
+        saveAndRender("La dépense a été enregistrée.");
+        return;
+      }
+      if (kind === "schedule-create") {
+        const debut = fieldValue(form, "debut");
+        const fin = fieldValue(form, "fin");
+        if (fin <= debut) throw new Error("L’heure de fin doit être postérieure à l’heure de début.");
+        db.emplois.push({ id: Date.now(), jour: fieldValue(form, "jour"), debut, fin, classe: fieldValue(form, "classe"), matiere: fieldValue(form, "matiere"), prof: fieldValue(form, "prof") });
+        saveAndRender("Le créneau a été ajouté.");
+        return;
+      }
+      if (kind === "news-create") {
+        const article = { id: Date.now(), titre: fieldValue(form, "titre"), date: fieldValue(form, "date"), resume: fieldValue(form, "resume"), contenu: fieldValue(form, "contenu") };
+        db.actualites.unshift(article);
+        saveAndRender("L’actualité est publiée.");
+        return;
+      }
+      if (kind === "inventory-create") {
+        db.materiel.push({ id: Date.now(), nom: fieldValue(form, "nom"), categorie: fieldValue(form, "categorie"), quantite: Number(fieldValue(form, "quantite")), etat: fieldValue(form, "etat") });
+        saveAndRender("L’équipement a été ajouté à l’inventaire.");
+        return;
+      }
+      if (kind === "settings") {
+        db.config.ecole = fieldValue(form, "ecole");
+        db.config.ville = fieldValue(form, "ville");
+        db.config.devise = fieldValue(form, "devise");
+        db.config.fraisScolarite = Number(fieldValue(form, "fraisScolarite"));
+        saveAndRender("Les paramètres ont été enregistrés.");
+      }
+    } catch (error) {
+      setError(form, error instanceof Error ? error.message : "Une erreur empêche d’enregistrer cette action.");
+    }
+  }
+
+  function exportFile(name, contents, type) {
+    const blob = new Blob([contents], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function csvCell(value) {
+    return `"${String(value ?? "").replace(/"/g, '""')}"`;
+  }
+
+  function exportStudents() {
+    const rows = [["Matricule", "Nom", "Prénoms", "Classe", "Date de naissance", "Parent", "Téléphone"], ...db.eleves.map(item => [item.matricule, item.nom, item.prenoms, className(item.classeId), item.dateNaissance, item.parent, item.tel])];
+    exportFile("liste-eleves.csv", `\uFEFF${rows.map(row => row.map(csvCell).join(";")).join("\r\n")}`, "text/csv;charset=utf-8");
+  }
+
+  function removeItem(collection, id, label) {
+    if (!canEdit(activeModule)) {
+      notify("Votre profil ne dispose pas des droits nécessaires à cette action.", true);
+      return;
+    }
+    const item = db[collection].find(row => String(row.id) === String(id));
+    if (!item || !window.confirm(`Supprimer ${label} ? Cette action est définitive dans cette démonstration.`)) return;
+    db[collection] = db[collection].filter(row => String(row.id) !== String(id));
+    saveAndRender(`${label} supprimé(e).`);
+  }
+
+  function handleAction(button) {
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+    if (action === "logout") {
+      sessionStorage.removeItem(SESSION_KEY);
+      user = null;
+      renderApp();
+      notify("Vous êtes déconnecté.");
+    } else if (action === "menu") {
+      document.getElementById("sidebar")?.classList.toggle("open");
+    } else if (action === "export-students") {
+      if (!canEdit("eleves")) return notify("Votre profil ne peut pas exporter ces dossiers.", true);
+      exportStudents();
+    } else if (action === "student-delete") {
+      if (db.notes.some(item => String(item.eleveId) === String(id)) || db.absences.some(item => String(item.eleveId) === String(id)) || db.paiements.some(item => String(item.eleveId) === String(id))) {
+        notify("Cet élève possède des notes, absences ou paiements. Archivez son dossier au lieu de le supprimer.", true);
+        return;
+      }
+      removeItem("eleves", id, "Ce dossier");
+    } else if (action === "class-delete") {
+      if (db.eleves.some(item => String(item.classeId) === String(id))) {
+        notify("Cette classe contient des élèves. Réaffectez-les avant de supprimer la classe.", true);
+        return;
+      }
+      removeItem("classes", id, "Cette classe");
+    } else if (action === "subject-delete") {
+      if (db.notes.some(item => String(item.matiereId) === String(id))) {
+        notify("Cette matière est liée à des notes et ne peut pas être supprimée.", true);
+        return;
+      }
+      removeItem("matieres", id, "Cette matière");
+    } else if (action === "absence-delete") removeItem("absences", id, "Cette absence");
+    else if (action === "payment-delete") removeItem("paiements", id, "Ce paiement");
+    else if (action === "expense-delete") removeItem("depenses", id, "Cette dépense");
+    else if (action === "schedule-delete") removeItem("emplois", id, "Ce créneau");
+    else if (action === "news-delete") removeItem("actualites", id, "Cette actualité");
+    else if (action === "admission-delete") removeItem("preinscriptions", id, "Ce dossier");
+    else if (action === "inventory-delete") removeItem("materiel", id, "Cet équipement");
+    else if (action === "account-toggle") {
+      if (user.role !== "direction") return notify("Seule la direction peut modifier les comptes.", true);
+      const account = accountById(id);
+      if (!account || account.role === "direction") return;
+      account.actif = account.actif === false;
+      saveAndRender(`Le compte a été ${account.actif ? "réactivé" : "suspendu"}.`);
+    } else if (action === "stock-increase" || action === "stock-decrease") {
+      if (!canEdit("inventaire")) return notify("Votre profil ne peut pas modifier l’inventaire.", true);
+      const item = db.materiel.find(entry => String(entry.id) === String(id));
+      if (!item) return;
+      const amount = action === "stock-increase" ? 1 : -1;
+      if (Number(item.quantite) + amount < 0) return notify("Le stock ne peut pas être inférieur à zéro.", true);
+      item.quantite = Number(item.quantite) + amount;
+      saveAndRender("Le stock a été actualisé.");
+    } else if (action === "toggle-results") {
+      if (user.role !== "direction") return notify("Seule la direction peut publier les résultats.", true);
+      const period = button.dataset.period || "T1";
+      db.publications[period] = !db.publications[period];
+      saveAndRender(`Les résultats du trimestre ${period.slice(1)} sont ${db.publications[period] ? "publiés" : "dépubliés"}.`);
+    } else if (action === "export-data") {
+      if (user.role !== "direction") return notify("Seule la direction peut exporter la sauvegarde complète.", true);
+      exportFile("les-etoiles-sauvegarde.json", JSON.stringify(db, null, 2), "application/json");
+      notify("La sauvegarde JSON a été téléchargée.");
+    }
+  }
+
+  function updateAdmissionStatus(select) {
+    if (!canEdit("admissions")) {
+      notify("Votre profil ne peut pas modifier le suivi des admissions.", true);
+      return;
+    }
+    const item = db.preinscriptions.find(entry => String(entry.id) === String(select.dataset.admissionStatus));
+    if (!item) return;
+    item.statut = select.value;
+    saveAndRender("Le suivi du dossier a été mis à jour.");
+  }
+
+  async function importData(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const imported = JSON.parse(await file.text());
+      if (!imported || typeof imported !== "object" || !Array.isArray(imported.eleves) || !Array.isArray(imported.classes)) {
+        throw new Error("Le fichier ne contient pas les dossiers d’élèves et les classes attendus.");
+      }
+      const base = emptyDB();
+      for (const key of Object.keys(base)) {
+        if (Array.isArray(base[key]) && imported[key] !== undefined && !Array.isArray(imported[key])) {
+          throw new Error(`La sauvegarde contient une liste invalide (« ${key} »).`);
+        }
+      }
+      db = { ...base, ...imported, config: { ...defaults.config, ...(imported.config || {}) } };
+      db.utilisateurs = db.utilisateurs.filter(account => account.role !== "admin");
+      saveDB();
+      user = db.gestionComptes.find(account => String(account.id) === String(sessionStorage.getItem(SESSION_KEY))) || null;
+      renderApp();
+      notify("La sauvegarde a été importée.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Le fichier n’a pas pu être importé.";
+      notify(message, true);
+    } finally {
+      input.value = "";
+    }
+  }
+
+  app.addEventListener("submit", event => { void handleSubmit(event); });
+  app.addEventListener("click", event => {
+    const nav = event.target.closest("[data-nav]");
+    if (nav) {
+      const target = nav.dataset.nav;
+      if (!canAccess(target)) return;
+      activeModule = target;
+      renderApp();
+      return;
+    }
+    const action = event.target.closest("[data-action]");
+    if (action && action.dataset.action !== "import-data") handleAction(action);
   });
-  try {
-    saveDB(DB);
-    msg.className = 'msg ok';
-    msg.textContent = 'Demande enregistrée dans ce navigateur. Elle sera visible dans Gestion si les deux pages sont ouvertes sur la même origine. Aucun envoi au secrétariat.';
-    form.reset();
-  } catch (error) {
-    DB.preinscriptions.pop();
-    msg.className = 'msg err';
-    msg.textContent = 'La demande n’a pas pu être enregistrée localement. Vérifiez l’espace disponible du navigateur.';
-    console.error('Échec de sauvegarde de la préinscription locale', error);
-  }
-  setTimeout(() => { msg.className = 'msg'; msg.textContent = ''; }, 9000);
-});
-
-document.getElementById('contact-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const msg = document.getElementById('contact-msg');
-  msg.className = 'msg err';
-  msg.textContent = 'Mode démonstration : votre message n’a pas été transmis. Un service serveur doit être connecté pour recevoir les messages.';
-  e.target.reset();
-  setTimeout(() => { msg.className = 'msg'; msg.textContent = ''; }, 9000);
-});
-
-/* =========================================================
-   INITIALISATION
-   ========================================================= */
-document.getElementById('year').textContent = new Date().getFullYear();
-renderNews();
-
-function toggleMenu(){
-  const menu = document.getElementById('menu');
-  const button = document.querySelector('.burger');
-  const open = menu.classList.toggle('open');
-  button.setAttribute('aria-expanded', String(open));
-  button.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-}
-
-document.querySelectorAll('.menu a, .menu button').forEach(link => link.addEventListener('click', () => {
-  const menu = document.getElementById('menu');
-  const button = document.querySelector('.burger');
-  menu.classList.remove('open');
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-label', 'Ouvrir le menu');
-}));
-
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('.overlay.show').forEach(overlay => closeModal(overlay.id));
-  const menu = document.getElementById('menu');
-  const button = document.querySelector('.burger');
-  menu.classList.remove('open');
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-label', 'Ouvrir le menu');
-});
-
-// Navigation active au scroll
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.menu a[href^="#"]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  app.addEventListener("change", event => {
+    if (event.target.matches("[data-admission-status]")) updateAdmissionStatus(event.target);
+    if (event.target.matches('[data-action="import-data"]')) void importData(event.target);
   });
-});
-</script>
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") document.getElementById("sidebar")?.classList.remove("open");
+  });
+
+  try {
+    db = loadDB();
+    const sessionId = sessionStorage.getItem(SESSION_KEY);
+    user = db.gestionComptes.find(account => String(account.id) === String(sessionId) && account.actif !== false) || null;
+    if (!user) sessionStorage.removeItem(SESSION_KEY);
+    renderApp();
+  } catch (error) {
+    app.innerHTML = `<div class="auth-panel"><div class="notice"><strong>Impossible d’ouvrir Gestion.</strong><br>${escapeHtml(error instanceof Error ? error.message : "Erreur de lecture des données.")}</div><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">Retour au site public</a></div>`;
+  }
+})();
+
+  </script>
 </body>
 </html>
