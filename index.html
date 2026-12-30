@@ -311,6 +311,24 @@ td strong{color:var(--green-950)}
     return data;
   }
 
+  function readableError(error, fallback) {
+    let code = "";
+    let message = "";
+    if (error instanceof Error) {
+      message = error.message;
+    } else if (error && typeof error === "object") {
+      const remoteError = error;
+      code = typeof remoteError.code === "string" ? remoteError.code : "";
+      message = [remoteError.message, remoteError.details, remoteError.hint]
+        .filter(value => typeof value === "string" && value.trim())
+        .join(" — ");
+    }
+    if (["PGRST200", "PGRST202", "PGRST204", "PGRST205", "42703", "42P01"].includes(code)) {
+      return `Le schéma Supabase n’est pas à jour (${code}). ${message} Exécutez supabase.sql dans le SQL Editor puis réessayez.`;
+    }
+    return `${code ? `${code}: ` : ""}${message || fallback}`;
+  }
+
   function copyData(value) {
     return JSON.parse(JSON.stringify(value));
   }
@@ -1011,7 +1029,7 @@ td strong{color:var(--green-950)}
           baselineDB = previous;
         }
         renderApp();
-        notify(`Modification non enregistrée : ${error instanceof Error ? error.message : "erreur Supabase"}`, true);
+        notify(`Modification non enregistrée : ${readableError(error, "Erreur Supabase.")}`, true);
       } finally {
         remoteWritePending = false;
       }
@@ -1304,7 +1322,7 @@ td strong{color:var(--green-950)}
         saveAndRender("Les paramètres ont été enregistrés.");
       }
     } catch (error) {
-      setError(form, error instanceof Error ? error.message : "Une erreur empêche d’enregistrer cette action.");
+      setError(form, readableError(error, "Une erreur empêche d’enregistrer cette action."));
     } finally {
       if (directWrite) remoteWritePending = false;
     }
@@ -1438,7 +1456,7 @@ td strong{color:var(--green-950)}
       notify("Vous êtes déconnecté.");
     } catch (error) {
       console.error("Échec de déconnexion Supabase", error);
-      notify(`La déconnexion a échoué : ${error instanceof Error ? error.message : "erreur Supabase"}`, true);
+      notify(`La déconnexion a échoué : ${readableError(error, "Erreur Supabase.")}`, true);
     }
   }
 
@@ -1494,7 +1512,7 @@ td strong{color:var(--green-950)}
       renderApp();
     } catch (error) {
       console.error("Impossible d’initialiser Gestion depuis Supabase", error);
-      app.innerHTML = `<div class="auth-panel"><div class="notice"><strong>Impossible d’ouvrir Gestion.</strong><br>${escapeHtml(error instanceof Error ? error.message : "Erreur de connexion à Supabase.")}</div><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">Retour au site public</a></div>`;
+      app.innerHTML = `<div class="auth-panel"><div class="notice"><strong>Impossible d’ouvrir Gestion.</strong><br>${escapeHtml(readableError(error, "Erreur de connexion à Supabase."))}</div><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">Retour au site public</a></div>`;
     }
   }
   void initializeGestion();
