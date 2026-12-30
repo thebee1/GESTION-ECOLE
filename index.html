@@ -1110,7 +1110,7 @@ td strong{color:var(--green-950)}
           .maybeSingle());
         if (!profile || profile.is_active === false) {
           await client.auth.signOut();
-          throw new Error("Ce compte n’a pas de profil scolaire actif dans Supabase.");
+          throw new Error("Le mot de passe est accepté, mais ce compte n’a pas de profil scolaire actif dans public.profiles. La direction doit créer ou réactiver ce profil dans Supabase.");
         }
         user = {
           id: profile.id, nom: profile.full_name, email: profile.email || data.user.email,
