@@ -318,6 +318,8 @@ td strong{color:var(--green-950)}
   let adminSignupOpen = false;
   let authNotice = "";
   let fieldSequence = 0;
+  let studentSearchQuery = "";
+  let passwordChangeOpen = false;
   let toastTimer;
   let lastInvitation = null;
   let editingStaffPermissionsId = null;
@@ -724,6 +726,16 @@ td strong{color:var(--green-950)}
     return student ? `${student.prenoms} ${student.nom}` : "Élève supprimé";
   }
 
+  function normalizeSearchText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr").trim();
+  }
+
+  function studentSearchText(student) {
+    return normalizeSearchText([
+      student.matricule, student.nom, student.prenoms, `${student.prenoms} ${student.nom}`
+    ].join(" "));
+  }
+
   function renderAuth() {
     const inviteToken = new URLSearchParams(location.search).get("invite");
     const acceptingInvite = Boolean(inviteToken);
@@ -776,6 +788,32 @@ td strong{color:var(--green-950)}
       </div>`;
   }
 
+  function renderPasswordChange() {
+    const required = user.mustChangePassword === true;
+    app.innerHTML = `
+      <div class="auth-wrap">
+        <section class="auth-visual">
+          <a class="brand" href="${PUBLIC_SITE_URL}"><span class="brand-mark">★</span><span>Les Étoiles<small>Portail de gestion scolaire · Abidjan</small></span></a>
+          <div class="auth-copy"><span class="auth-kicker">SÉCURITÉ DU COMPTE</span><h1>VOTRE ESPACE, VOTRE MOT DE PASSE.</h1><p>${required ? "Votre compte a été créé avec un mot de passe temporaire. Choisissez votre mot de passe personnel pour continuer." : "Vous pouvez modifier votre mot de passe à tout moment depuis votre espace."}</p></div>
+          <p class="auth-foot">Compte connecté : ${escapeHtml(user.email || user.nom)}</p>
+        </section>
+        <section class="auth-panel">
+          <form class="auth-form" data-form="password-change">
+            <span class="auth-access-label">SÉCURISATION</span>
+            <span class="eyebrow">Mot de passe</span>
+            <h2>${required ? "Choisir mon mot de passe" : "Modifier mon mot de passe"}</h2>
+            <p>${required ? "Ce changement est nécessaire pour accéder à Gestion." : "Saisissez et confirmez votre nouveau mot de passe."}</p>
+            <p class="form-error" role="alert" aria-live="assertive" tabindex="-1" hidden></p>
+            <div class="field"><label for="new-password">Nouveau mot de passe (8 caractères minimum)</label><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+            <div class="field"><label for="confirm-new-password">Confirmer le nouveau mot de passe</label><input id="confirm-new-password" name="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+            <button class="btn btn-primary btn-block" type="submit">${required ? "Enregistrer et continuer" : "Mettre à jour le mot de passe"}</button>
+            ${required ? "" : `<button class="btn btn-soft btn-block" type="button" data-action="password-change-cancel">Annuler</button>`}
+            <button class="auth-switch" type="button" data-action="logout">Se déconnecter</button>
+          </form>
+        </section>
+      </div>`;
+  }
+
   function moduleNav() {
     let lastGroup = "";
     return modules.filter(item => canAccess(item[0])).map(item => {
@@ -788,6 +826,10 @@ td strong{color:var(--green-950)}
   function renderApp() {
     if (!user) {
       renderAuth();
+      return;
+    }
+    if (user.mustChangePassword || passwordChangeOpen) {
+      renderPasswordChange();
       return;
     }
     const module = modules.find(item => item[0] === activeModule);
@@ -807,7 +849,7 @@ td strong{color:var(--green-950)}
               <button type="button" class="btn btn-soft mobile-menu" data-action="menu" aria-label="Ouvrir la navigation">☰</button>
               <div><h1>${escapeHtml(module?.[2] || "Gestion")}</h1><p>${escapeHtml(db.config.ecole || "Groupe Scolaire Les Étoiles")} · ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div>
             </div>
-            <div class="topbar-right"><span class="sync-status" id="sync-status" data-state="${syncStatus}" role="status" aria-live="polite">${escapeHtml(syncStatusText())}</span><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">↗ Site public</a></div>
+            <div class="topbar-right"><span class="sync-status" id="sync-status" data-state="${syncStatus}" role="status" aria-live="polite">${escapeHtml(syncStatusText())}</span><button type="button" class="btn btn-soft" data-action="password-change">Mot de passe</button><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">↗ Site public</a></div>
           </header>
           <main class="content">${renderModule()}</main>
         </section>
@@ -914,14 +956,25 @@ td strong{color:var(--green-950)}
 
   function renderStudents() {
     const classes = orderedClasses().map(item => ({ value: String(item.id), label: normalizeClassLevel(item.nom) }));
-    const rows = db.eleves.map(item => `<tr><td><strong>${escapeHtml(item.matricule || "—")}</strong></td><td>${escapeHtml(item.prenoms)} ${escapeHtml(item.nom)}</td><td>${escapeHtml(className(item.classeId))}</td><td>${dateLabel(item.dateNaissance)}</td><td>${escapeHtml(item.parent || "—")}</td><td>${escapeHtml(item.tel || "—")}</td><td>${actionButtons("student", item.id)}</td></tr>`).join("");
+    const query = normalizeSearchText(studentSearchQuery);
+    const visibleStudents = db.eleves.filter(item => !query || studentSearchText(item).includes(query));
+    const rows = db.eleves.map(item => {
+      const searchText = studentSearchText(item);
+      return `<tr data-student-search-row data-search="${escapeHtml(searchText)}"${!query || searchText.includes(query) ? "" : " hidden"}><td><strong>${escapeHtml(item.matricule || "—")}</strong></td><td>${escapeHtml(item.prenoms)} ${escapeHtml(item.nom)}</td><td>${escapeHtml(className(item.classeId))}</td><td>${dateLabel(item.dateNaissance)}</td><td>${escapeHtml(item.parent || "—")}</td><td>${escapeHtml(item.tel || "—")}</td><td>${actionButtons("student", item.id)}</td></tr>`;
+    }).join("");
+    const noResults = db.eleves.length
+      ? `<tr data-student-search-empty${visibleStudents.length ? " hidden" : ""}><td colspan="7"><div class="empty-state">Aucun élève ne correspond à « ${escapeHtml(studentSearchQuery)} ».</div></td></tr>`
+      : "";
+    const studentForm = !canEdit("eleves") ? "" : classes.length
+      ? formPanel("Créer un dossier élève", `${formField("Matricule", "matricule", { value: nextStudentNumber(), maxlength: 40 })}${formField("Nom", "nom")}${formField("Prénoms", "prenoms")}${formField("Classe", "classeId", { select: true, options: classes })}${formField("Date de naissance", "dateNaissance", { type: "date", required: false })}${formField("Nom du parent / tuteur", "parent", { required: false })}${formField("Téléphone du parent", "tel", { type: "tel", required: false })}${formField("Sexe", "sexe", { select: true, options: [{value:"F",label:"Fille"},{value:"M",label:"Garçon"}] })}<p class="permission-help">Matricule proposé automatiquement, modifiable si besoin. Un lien sécurisé permettra à l’élève d’activer son compte.</p>`, "student-create", "Créer l’élève")
+      : `<div class="warning-banner">${canAccess("classes") ? "Aucune classe n’est configurée. Créez une classe dans « Classes & matières » avant d’ajouter un élève." : "Aucune classe n’est accessible avec ce compte. Demandez à la direction de vérifier les classes et les accès du compte."}</div>`;
     const invitationLink = lastInvitation?.type === "student"
       ? `<div class="notice"><strong>Lien d’activation personnel à transmettre à l’élève :</strong><br><a href="${escapeHtml(lastInvitation.url)}">${escapeHtml(lastInvitation.url)}</a></div>`
       : "";
     return `${pageHeading("Gestion des élèves", "Dossiers, classes et coordonnées des familles.", canEdit("eleves") ? `<button class="btn btn-soft" data-action="export-students">⇩ Exporter CSV</button>` : "")}
-      ${canEdit("eleves") ? formPanel("Créer un dossier élève", `${formField("Nom", "nom")}${formField("Prénoms", "prenoms")}${formField("Classe", "classeId", { select: true, options: classes })}${formField("Date de naissance", "dateNaissance", { type: "date", required: false })}${formField("Nom du parent / tuteur", "parent", { required: false })}${formField("Téléphone du parent", "tel", { type: "tel", required: false })}${formField("Sexe", "sexe", { select: true, options: [{value:"F",label:"Fille"},{value:"M",label:"Garçon"}] })}<p class="permission-help">Un lien sécurisé sera créé pour que l’élève active son compte et choisisse son mot de passe.</p>`, "student-create", "Créer l’élève") : ""}
+      ${studentForm}
       ${invitationLink}
-      ${panel("Liste des élèves", `${table(["Matricule", "Élève", "Classe", "Naissance", "Parent / tuteur", "Téléphone", "Action"], rows, "Créez les classes, puis ajoutez les élèves.")}`, `${db.eleves.length} dossier(s)`)}`;
+      ${panel("Liste des élèves", `<div class="data-toolbar"><input class="toolbar-search" type="search" data-student-search aria-label="Rechercher un élève par matricule ou nom" placeholder="Rechercher par matricule ou nom…" value="${escapeHtml(studentSearchQuery)}"><span data-student-count>${query ? `${visibleStudents.length} résultat(s) sur ${db.eleves.length}` : `${db.eleves.length} élève(s)`}</span></div>${table(["Matricule", "Élève", "Classe", "Naissance", "Parent / tuteur", "Téléphone", "Action"], rows + noResults, "Créez les classes, puis ajoutez les élèves.")}`, `${db.eleves.length} dossier(s)`)}`;
   }
 
   function renderStaff() {
@@ -953,13 +1006,9 @@ td strong{color:var(--green-950)}
     const pendingInvites = db.invitations.filter(invite =>
       !invite.accepted && new Date(invite.expiresAt).getTime() > Date.now()
     );
-    const invitationLink = lastInvitation?.type === "staff"
-      ? `<div class="notice"><strong>Lien d’activation à transmettre une seule fois :</strong><br><a href="${escapeHtml(lastInvitation.url)}">${escapeHtml(lastInvitation.url)}</a></div>`
-      : "";
     const inviteRows = pendingInvites.map(invite => `<tr><td>${escapeHtml(invite.email)}</td><td>${escapeHtml(roleLabels[invite.role] || invite.role)}</td><td>${escapeHtml(dateLabel(invite.expiresAt?.slice(0, 10)))}</td><td>En attente</td></tr>`).join("");
     return `${pageHeading("Équipe & comptes d’accès", "Créez un accès individuel pour chaque membre. Évitez les comptes partagés.", `<span class="badge">${activeAccounts().length} accès actifs</span>`)}
-      ${user.role === "direction" ? formPanel("Inviter un membre", `${formField("Nom complet", "name")}${formField("Adresse e-mail", "email", { type: "email" })}${formField("Fonction", "role", { select: true, staffRole: true, options: Object.entries(roleLabels).filter(([role]) => role !== "direction").map(([value,label]) => ({ value, label })) })}<fieldset class="field full permission-field" data-staff-permissions>${staffPermissionOptions("secretariat")}</fieldset><p class="permission-help">Un lien d’activation sécurisé sera créé. Le membre choisira son mot de passe dans Supabase.</p>`, "staff-create", "Créer l’invitation") : `<div class="warning-banner">Seule la direction peut inviter ou suspendre des comptes de l’équipe.</div>`}
-      ${invitationLink}
+      ${user.role === "direction" ? formPanel("Créer un compte membre", `${formField("Nom complet", "name")}${formField("Adresse e-mail", "email", { type: "email" })}${formField("Fonction", "role", { select: true, staffRole: true, options: Object.entries(roleLabels).filter(([role]) => role !== "direction").map(([value,label]) => ({ value, label })) })}${formField("Mot de passe temporaire (8 caractères minimum)", "temporaryPassword", { type: "password", minlength: 8, maxlength: 128 })}${formField("Confirmer le mot de passe temporaire", "confirmTemporaryPassword", { type: "password", minlength: 8, maxlength: 128 })}<fieldset class="field full permission-field" data-staff-permissions>${staffPermissionOptions("secretariat")}</fieldset><p class="permission-help">Transmettez ce mot de passe au membre par un canal sûr. Il devra le remplacer à sa première connexion et pourra le modifier ensuite à tout moment.</p>`, "staff-create", "Créer le compte") : `<div class="warning-banner">Seule la direction peut créer ou suspendre des comptes de l’équipe.</div>`}
       ${permissionEditor}
       ${panel("Comptes de l’établissement", table(["Membre", "Fonction", "Parties accessibles", "État", "Actions"], rows, "Aucun compte à afficher."), "La direction peut personnaliser les parties accessibles à chaque membre.")}
       ${panel("Invitations en attente", table(["Adresse e-mail", "Fonction", "Expire le", "État"], inviteRows, "Aucune invitation en attente."), `${pendingInvites.length} invitation(s) en attente`)}`;
@@ -1195,7 +1244,8 @@ td strong{color:var(--green-950)}
         }
         user = {
           id: profile.id, nom: profile.full_name, email: profile.email || data.user.email,
-          role: profile.role, actif: profile.is_active
+          role: profile.role, actif: profile.is_active,
+          mustChangePassword: data.user.user_metadata?.must_change_password === true
         };
         await loadRemoteData();
         activeModule = "dashboard";
@@ -1239,7 +1289,7 @@ td strong{color:var(--green-950)}
         }
         user = {
           id: profile.id, nom: profile.full_name, email: profile.email || data.user.email,
-          role: profile.role, actif: profile.is_active
+          role: profile.role, actif: profile.is_active, mustChangePassword: false
         };
         await loadRemoteData();
         adminSignupOpen = false;
@@ -1279,7 +1329,7 @@ td strong{color:var(--green-950)}
         }
         user = {
           id: profile.id, nom: profile.full_name, email: profile.email || data.user.email,
-          role: profile.role, actif: profile.is_active
+          role: profile.role, actif: profile.is_active, mustChangePassword: false
         };
         await loadRemoteData();
         history.replaceState({}, document.title, location.pathname);
@@ -1289,6 +1339,31 @@ td strong{color:var(--green-950)}
         return;
       }
       if (!user) throw new Error("Connectez-vous pour effectuer cette action.");
+      if (kind === "password-change") {
+        const password = fieldValue(form, "password");
+        if (password.length < 8 || password.length > 128) {
+          throw new Error("Le mot de passe doit contenir entre 8 et 128 caractères.");
+        }
+        if (password !== fieldValue(form, "confirm")) throw new Error("Les deux mots de passe ne correspondent pas.");
+        const client = requireSupabaseClient();
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) throw new Error("Votre session a expiré. Reconnectez-vous.");
+        remoteWritePending = true;
+        directWrite = true;
+        updateSyncStatus("pending");
+        const { data, error } = await client.auth.updateUser({
+          password,
+          data: { ...(sessionData.session.user.user_metadata || {}), must_change_password: false }
+        });
+        if (error) throw error;
+        if (!data.user) throw new Error("Supabase n’a pas confirmé le changement de mot de passe.");
+        user.mustChangePassword = false;
+        passwordChangeOpen = false;
+        renderApp();
+        notify("Votre mot de passe a été mis à jour.");
+        return;
+      }
       const requiredModule = {
         "student-create": "eleves", "class-create": "classes", "subject-create": "classes",
         "grade-create": "notes", "absence-create": "assiduite", "payment-create": "finances",
@@ -1301,13 +1376,20 @@ td strong{color:var(--green-950)}
         const name = fieldValue(form, "name");
         const email = fieldValue(form, "email").toLowerCase();
         const role = fieldValue(form, "role");
+        const temporaryPassword = fieldValue(form, "temporaryPassword");
         if (!roleLabels[role] || role === "direction") throw new Error("Sélectionnez une fonction d’équipe valide.");
+        if (temporaryPassword.length < 8 || temporaryPassword.length > 128) {
+          throw new Error("Le mot de passe temporaire doit contenir entre 8 et 128 caractères.");
+        }
+        if (temporaryPassword !== fieldValue(form, "confirmTemporaryPassword")) {
+          throw new Error("Les deux mots de passe temporaires ne correspondent pas.");
+        }
         if (db.gestionComptes.some(account => String(account.email || "").toLowerCase() === email)) throw new Error("Un compte utilise déjà cette adresse e-mail.");
         const previousInvites = db.invitations.filter(invite =>
           !invite.accepted && invite.email.toLowerCase() === email
         );
         if (previousInvites.some(invite => new Date(invite.expiresAt).getTime() > Date.now()) &&
-          !window.confirm("Une invitation précédente existe pour cette adresse. La révoquer et créer un nouveau lien ?")) {
+          !window.confirm("Une invitation précédente existe pour cette adresse. La remplacer par ce compte et son mot de passe temporaire ?")) {
           throw new Error("Aucune nouvelle invitation n’a été créée.");
         }
         const selectableModules = new Set(modules.filter(item => !["dashboard", "personnel", "sauvegarde"].includes(item[0])).map(item => item[0]));
@@ -1320,7 +1402,8 @@ td strong{color:var(--green-950)}
         remoteWritePending = true;
         directWrite = true;
         updateSyncStatus("pending");
-        const createdInvites = await supabaseData(requireSupabaseClient().rpc("create_staff_invite", {
+        const client = requireSupabaseClient();
+        const createdInvites = await supabaseData(client.rpc("create_staff_invite", {
           target_full_name: name,
           target_email: email,
           target_role: role,
@@ -1329,16 +1412,21 @@ td strong{color:var(--green-950)}
         }));
         if (!Array.isArray(createdInvites) || !createdInvites[0]) throw new Error("Supabase n’a pas confirmé la création de l’invitation.");
         const invitation = createdInvites[0];
-        lastInvitation = { type: "staff", url: `${GESTION_SITE_URL}?invite=${encodeURIComponent(token)}` };
+        const createdAccount = await window.createSchoolStaffAccount({ token, password: temporaryPassword });
+        lastInvitation = null;
+        db.gestionComptes.unshift({
+          id: createdAccount.id, nom: name, email: createdAccount.email,
+          role, actif: true, modules: selectedModules
+        });
         db.invitations.unshift({
           id: invitation.id, email: invitation.email, role: invitation.role,
-          modules: invitation.module_keys || [], expiresAt: invitation.expires_at, accepted: false
+          modules: invitation.module_keys || [], expiresAt: invitation.expires_at, accepted: true
         });
         baselineDB = copyData(db);
         updateSyncStatus("synced");
         activeModule = "personnel";
         renderApp();
-        notify("Invitation enregistrée dans Supabase. Transmettez le lien au membre.");
+        notify(`Compte créé pour ${createdAccount.email}. Transmettez le mot de passe temporaire par un canal sûr ; il devra le remplacer à sa première connexion.`);
         return;
       }
       if (kind === "staff-permissions-update") {
@@ -1375,14 +1463,19 @@ td strong{color:var(--green-950)}
         return;
       }
       if (kind === "student-create") {
+        const matricule = fieldValue(form, "matricule");
         const classeId = fieldValue(form, "classeId");
+        if (!matricule || matricule.length > 40) throw new Error("Saisissez un matricule de 1 à 40 caractères.");
+        if (db.eleves.some(item => String(item.matricule || "").trim().toLocaleLowerCase("fr") === matricule.toLocaleLowerCase("fr"))) {
+          throw new Error("Ce matricule est déjà attribué à un autre élève.");
+        }
         if (!db.classes.some(item => String(item.id) === classeId)) throw new Error("Créez ou sélectionnez une classe valide.");
         const token = randomInviteToken();
         remoteWritePending = true;
         directWrite = true;
         updateSyncStatus("pending");
         const created = await supabaseData(requireSupabaseClient().rpc("create_student_with_invite", {
-          target_matricule: nextStudentNumber(),
+          target_matricule: matricule,
           target_last_name: fieldValue(form, "nom"),
           target_first_names: fieldValue(form, "prenoms"),
           target_sex: fieldValue(form, "sexe"),
@@ -1403,6 +1496,7 @@ td strong{color:var(--green-950)}
         });
         baselineDB = copyData(db);
         updateSyncStatus("synced");
+        studentSearchQuery = "";
         activeModule = "eleves";
         renderApp();
         notify(`Dossier ${created[0].matricule} créé dans Supabase. Transmettez le lien d’activation à l’élève.`);
@@ -1545,6 +1639,14 @@ td strong{color:var(--green-950)}
       renderAuth();
     } else if (action === "logout") {
       void logout();
+    } else if (action === "password-change") {
+      if (!user || user.mustChangePassword) return;
+      passwordChangeOpen = true;
+      renderApp();
+    } else if (action === "password-change-cancel") {
+      if (!user || user.mustChangePassword) return;
+      passwordChangeOpen = false;
+      renderApp();
     } else if (action === "menu") {
       document.getElementById("sidebar")?.classList.toggle("open");
     } else if (action === "staff-permissions") {
@@ -1633,6 +1735,7 @@ td strong{color:var(--green-950)}
       user = null;
       db = emptyDB();
       baselineDB = null;
+      passwordChangeOpen = false;
       renderApp();
       notify("Vous êtes déconnecté.");
     } catch (error) {
@@ -1662,6 +1765,24 @@ td strong{color:var(--green-950)}
       if (fieldset) fieldset.innerHTML = staffPermissionOptions(event.target.value);
     }
   });
+  app.addEventListener("input", event => {
+    if (!event.target.matches("[data-student-search]")) return;
+    studentSearchQuery = event.target.value;
+    const query = normalizeSearchText(studentSearchQuery);
+    const count = [...app.querySelectorAll("[data-student-search-row]")].reduce((total, row) => {
+      const matches = !query || row.dataset.search.includes(query);
+      row.hidden = !matches;
+      return total + Number(matches);
+    }, 0);
+    const noResults = app.querySelector("[data-student-search-empty]");
+    if (noResults) {
+      noResults.hidden = count > 0 || !query;
+      const message = noResults.querySelector(".empty-state");
+      if (message) message.textContent = `Aucun élève ne correspond à « ${studentSearchQuery} ».`;
+    }
+    const counter = app.querySelector("[data-student-count]");
+    if (counter) counter.textContent = query ? `${count} résultat(s) sur ${db.eleves.length}` : `${db.eleves.length} élève(s)`;
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") document.getElementById("sidebar")?.classList.remove("open");
   });
@@ -1688,7 +1809,8 @@ td strong{color:var(--green-950)}
       }
       user = {
         id: profile.id, nom: profile.full_name, email: profile.email || data.session.user.email,
-        role: profile.role, actif: profile.is_active
+        role: profile.role, actif: profile.is_active,
+        mustChangePassword: data.session.user.user_metadata?.must_change_password === true
       };
       await loadRemoteData();
       renderApp();
