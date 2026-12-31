@@ -26,24 +26,37 @@ a{color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ed8b2390;outline-offset:2px}
 .app-shell{min-height:100vh}
 .loading-card{width:min(420px,90%);margin:18vh auto;padding:2rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);text-align:center;box-shadow:var(--shadow)}
-.auth-wrap{min-height:100vh;display:grid;grid-template-columns:minmax(300px,.95fr) minmax(360px,1.05fr);background:#fff}
-.auth-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding:clamp(2rem,5vw,4.6rem);color:#fff;background:linear-gradient(150deg,rgba(10,57,37,.35),rgba(10,57,37,.9)),url("eleves-classe.jpg") center/cover}
-.auth-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,38,25,.46),transparent 65%);pointer-events:none}
+.auth-wrap{position:relative;isolation:isolate;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.78fr);align-items:center;gap:clamp(2rem,7vw,7rem);overflow:hidden;padding:clamp(2rem,7vw,7rem);background:radial-gradient(ellipse at 15% 48%,rgba(36,140,94,.4),transparent 45%),linear-gradient(125deg,#263e2c,#087552 72%,#08704f)}
+.auth-wrap::before,.auth-wrap::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.auth-wrap::before{inset:auto auto auto 7%;top:50%;width:min(38vw,540px);aspect-ratio:1;transform:translateY(-50%);border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 48px #ffffff08,0 0 0 98px #ffffff05}
+.auth-wrap::after{background:repeating-linear-gradient(122deg,transparent 0 170px,#ffffff08 171px,#ffffff08 173px,transparent 174px 340px)}
+.auth-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:460px;padding:0;color:#fff;background:transparent}
 .auth-visual>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:.8rem;font-weight:800;letter-spacing:-.02em}
 .brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--orange);color:#fff;font-size:1.25rem}
 .brand small{display:block;margin-top:.15rem;color:#dceae0;font-size:.75rem;font-weight:500;letter-spacing:0}
-.auth-copy{max-width:520px}
+.auth-copy{max-width:600px}
 .auth-kicker,.eyebrow{color:#ffd395;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800}
-.auth-copy h1{max-width:490px;margin:.8rem 0 1rem;font-size:clamp(2.3rem,5vw,4rem);line-height:1.04;letter-spacing:-.055em}
+.auth-copy h1{max-width:none;margin:.8rem 0 1rem;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1.02;letter-spacing:.07em}
 .auth-copy p{max-width:440px;color:#e0eee5;line-height:1.75}
-.auth-checks{display:grid;gap:.6rem;margin-top:1.7rem;font-size:.9rem}
-.auth-checks span::before{content:"\2713";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:.55rem;border-radius:50%;background:#ffffff22;color:#ffd395}
+.auth-caption{display:flex;align-items:center;gap:.65rem;margin-top:1.6rem;color:#e0eee5;font-size:.78rem}
+.auth-caption::before{content:"";width:32px;height:3px;border-radius:9px;background:var(--orange)}
 .auth-foot{color:#e0eee5;font-size:.75rem;line-height:1.6}
-.auth-panel{display:grid;place-items:center;padding:2.5rem}
-.auth-form{width:min(440px,100%)}
-.auth-form h2{margin:.6rem 0 .4rem;color:var(--green-950);font-size:2rem;letter-spacing:-.04em}
+.auth-panel{display:grid;place-items:center;padding:0}
+.auth-form{position:relative;isolation:isolate;overflow:hidden;width:min(460px,100%);padding:clamp(1.5rem,4vw,2.7rem);border:1px solid #ffffff;border-radius:24px;background:radial-gradient(circle at 100% 100%,#ed8b2314 0 76px,transparent 77px),#fff;box-shadow:0 24px 80px #092b1b55}
+.auth-form::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),#f4ae44,var(--green-700));z-index:0}
+.auth-form .auth-access-label{display:block;margin-bottom:1.35rem;color:var(--green-700);font-size:.64rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.auth-form .eyebrow{display:block;color:var(--orange);font-size:.68rem;letter-spacing:.13em}
+.auth-form h2{margin:.55rem 0 .45rem;color:var(--green-900);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.1;letter-spacing:-.035em}
 .auth-form>p:not(.auth-footnote){margin:0 0 1.7rem;color:var(--muted);line-height:1.6}
+.auth-form .field label{color:var(--green-800)}
+.auth-form .btn-primary{background:var(--orange);box-shadow:0 9px 20px #ed8b2338}
+.auth-form .btn-primary:hover{background:#d97712}
+.auth-form .btn-soft{border-color:transparent;background:transparent;color:var(--green-800)}
+.auth-divider{display:flex;align-items:center;gap:.8rem;margin:1.3rem 0 .55rem;color:var(--muted);font-size:.72rem}
+.auth-divider::before,.auth-divider::after{content:"";height:1px;flex:1;background:var(--border)}
+.auth-switch{display:block;width:100%;padding:.45rem;border:0;background:transparent;color:var(--green-800);font-size:.78rem;font-weight:750}
+.auth-switch:hover{text-decoration:underline}
 .notice{margin:0 0 1.2rem;padding:.9rem 1rem;border:1px solid #f2d39e;border-radius:12px;background:#fff8ed;color:#77450f;font-size:.82rem;line-height:1.55}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .field{display:grid;gap:.38rem;margin-bottom:1rem}
@@ -62,52 +75,65 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn-block{width:100%}
 .auth-footnote{margin:.65rem 0 1rem;color:var(--muted);font-size:.78rem;line-height:1.55}
 .auth-form .btn-block+.btn-block{margin-top:.55rem}
-.app-layout{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
-.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.3rem .9rem;background:var(--green-950);color:#e9f4ec}
-.sidebar .brand{padding:.3rem .55rem 1.4rem}
-.sidebar .brand-mark{background:#ffffff18}
-.side-label{padding:.9rem .65rem .45rem;color:#91b5a0;font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.side-nav{display:grid;gap:.2rem;overflow:auto}
-.nav-item{display:flex;align-items:center;gap:.7rem;width:100%;padding:.68rem .75rem;border:0;border-radius:11px;background:transparent;color:#c3d7ca;text-align:left;font-size:.84rem;font-weight:650}
-.nav-item:hover{background:#ffffff10;color:#fff}
-.nav-item.active{background:#fff;color:var(--green-900);box-shadow:0 5px 15px #092b1b55}
-.nav-icon{width:22px;text-align:center;font-size:1rem}
-.sidebar-bottom{margin-top:auto;padding:.8rem .45rem .2rem}
-.profile-mini{display:flex;align-items:center;gap:.65rem;padding:.75rem .35rem;border-top:1px solid #ffffff20}
-.avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:13px;background:#ffffff18;color:#ffd395;font-weight:800}
+.app-layout{min-height:100vh;display:block}
+.sidebar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.45rem;width:100%;height:auto;min-height:48px;padding:.25rem .55rem;background:linear-gradient(90deg,#087553,#087a5a);color:#e9f4ec;box-shadow:0 2px 8px rgba(16,59,42,.18)}
+.sidebar .brand{display:none}
+.side-label{display:none}
+.side-nav{display:flex;align-items:center;flex:1;min-width:0;gap:.08rem;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.nav-item{display:flex;align-items:center;gap:.4rem;width:auto;min-height:38px;flex:none;padding:.52rem .68rem;border:0;border-radius:8px;background:transparent;color:#e7f3ec;text-align:left;font-size:.76rem;font-weight:700;white-space:nowrap}
+.nav-item:hover{background:#ffffff18;color:#fff}
+.nav-item.active{background:#fff;color:var(--green-900);box-shadow:0 1px 4px #063d2c33}
+.nav-icon{display:none}
+.sidebar-bottom{display:flex;align-items:center;gap:.3rem;flex:none;margin:0;padding:0}
+.profile-mini{display:flex;align-items:center;gap:.45rem;padding:0 .25rem;border:0}
+.avatar{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:50%;background:#ffffff20;color:#ffd395;font-weight:800}
 .profile-mini strong{display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
 .profile-mini small{color:#a9c5b3;font-size:.7rem}
-.logout-btn{width:100%;justify-content:flex-start;color:#d2e2d7}
+.profile-mini>span:not(.avatar){display:none}
+.logout-btn{width:auto;min-height:34px;justify-content:center;padding:.38rem .55rem;color:#fff;white-space:nowrap}
 .workspace{min-width:0}
-.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem clamp(1rem,3vw,2.5rem);border-bottom:1px solid var(--border);background:#ffffffed;backdrop-filter:blur(12px)}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1rem;border-bottom:1px solid var(--border);background:#fff}
 .topbar-left{display:flex;align-items:center;gap:.8rem;min-width:0}
 .topbar h1{margin:0;color:var(--green-950);font-size:1.2rem;letter-spacing:-.025em}
 .topbar p{margin:.12rem 0 0;color:var(--muted);font-size:.76rem}
 .topbar-right{display:flex;align-items:center;gap:.55rem}
-.demo-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.48rem .68rem;border:1px solid #f3d5ae;border-radius:999px;background:#fff9f0;color:#915310;font-size:.69rem;font-weight:800;white-space:nowrap}
+.sync-status{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem .68rem;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--green-900);font-size:.69rem;font-weight:800;white-space:nowrap}
+.sync-status::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--green-700)}
+.sync-status[data-state="pending"]::before{background:var(--orange)}
+.sync-status[data-state="error"]{border-color:#f0d1cb;background:#fff7f5;color:#9a392a}
+.sync-status[data-state="error"]::before{background:#c43d3d}
 .mobile-menu{display:none}
-.content{width:min(1480px,100%);margin:0 auto;padding:clamp(1rem,3vw,2.4rem)}
+.content{width:min(1800px,100%);margin:0 auto;padding:.8rem 1rem 2rem}
 .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.35rem}
 .page-heading h2{margin:0;color:var(--green-950);font-size:1.65rem;letter-spacing:-.04em}
 .page-heading p{margin:.3rem 0 0;color:var(--muted);font-size:.87rem}
-.welcome-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:210px;margin-bottom:1.3rem;padding:clamp(1.4rem,3vw,2.4rem);border-radius:22px;color:#fff;background:linear-gradient(100deg,#104d34ee,#146c47cc),url("eleve-lecture.jpg") center 43%/cover}
-.welcome-banner h2{max-width:570px;margin:.45rem 0;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
-.welcome-banner p{max-width:540px;margin:.5rem 0 0;color:#e2efe7;font-size:.88rem}
-.welcome-banner .btn{flex:none}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:1.3rem}
-.stat-card,.panel{border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:0 5px 20px rgba(22,60,39,.035)}
-.stat-card{padding:1.15rem}
+.stat-card,.panel{border:1px solid #bad8c9;border-radius:13px;background:#fff;box-shadow:0 2px 7px rgba(22,60,39,.045)}
+.stat-card{padding:.9rem 1rem}
+.dashboard-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin-bottom:.65rem}
+.dashboard-kpis .stat-card{border-top:3px solid var(--orange)}
+.dashboard-kpis .stat-icon{display:none}
+.dashboard-kpis .stat-value{margin:.35rem 0 .1rem;font-size:1.45rem}
+.dashboard-mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-bottom:.85rem}
+.mini-stat{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem .75rem;border:1px solid #dbe9e1;border-radius:10px;background:#fff}
+.mini-stat span{color:var(--muted);font-size:.7rem}
+.mini-stat strong{color:var(--green-900);font-size:.9rem}
+.dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:0 0 .75rem}
+.dashboard-heading h2{margin:.15rem 0;color:var(--green-950);font-size:1.45rem}
+.dashboard-heading p{margin:0;color:var(--muted);font-size:.78rem}
+.dashboard-actions{margin-bottom:.85rem}
+.dashboard-secondary{margin-top:.8rem}
 .stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.75rem;font-weight:700}
 .stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--green-100);color:var(--green-800);font-size:1.1rem}
 .stat-value{margin:.7rem 0 .15rem;color:var(--green-950);font-size:1.8rem;font-weight:850;letter-spacing:-.04em}
 .stat-foot{color:var(--muted);font-size:.72rem}
-.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:1rem}
-.panel{min-width:0;padding:1.2rem}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:.8rem}
+.panel{min-width:0;padding:1rem}
 .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1rem}
 .panel-heading h3{margin:0;color:var(--green-950);font-size:.98rem}
 .panel-heading p{margin:.25rem 0 0;color:var(--muted);font-size:.75rem}
-.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-.quick-action{display:flex;align-items:center;gap:.65rem;padding:.8rem;border:1px solid var(--border);border-radius:13px;background:#fff;text-align:left;color:var(--green-950);font-weight:700;font-size:.79rem}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.quick-action{display:flex;align-items:center;gap:.65rem;padding:.7rem;border:1px solid #dbe9e1;border-radius:11px;background:#fff;text-align:left;color:var(--green-950);font-weight:700;font-size:.76rem}
 .quick-action:hover{border-color:#b9d3c1;background:var(--green-50)}
 .quick-action span:first-child{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--green-100);font-size:1rem}
 .data-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
@@ -164,29 +190,30 @@ td strong{color:var(--green-950)}
 .toast{position:fixed;right:20px;bottom:20px;z-index:30;max-width:min(440px,calc(100vw - 40px));padding:.85rem 1rem;border-radius:12px;background:#173d2b;color:#fff;box-shadow:0 14px 35px #14352244;font-size:.83rem;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1050px){
-  .app-layout{grid-template-columns:220px minmax(0,1fr)}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-kpis,.dashboard-mini{grid-template-columns:repeat(3,minmax(0,1fr))}
   .form-panel form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .permission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .auth-wrap{grid-template-columns:1fr}
-  .auth-visual{min-height:300px;padding:1.6rem}
-  .auth-copy h1{font-size:2.2rem}
-  .auth-checks,.auth-foot{display:none}
-  .auth-panel{padding:2rem 1.3rem}
+  .auth-wrap{grid-template-columns:1fr;gap:1.5rem;align-content:center;padding:1.5rem}
+  .auth-visual{min-height:240px;padding:0}
+  .auth-copy h1{font-size:clamp(2.3rem,9vw,3rem);letter-spacing:.04em}
+  .auth-foot{display:none}
+  .auth-panel{padding:0}
   .app-layout{display:block}
-  .sidebar{position:fixed;z-index:20;top:0;left:0;width:min(290px,85vw);transform:translateX(-102%);transition:transform .22s;box-shadow:12px 0 40px #0d39244d}
-  .sidebar.open{transform:translateX(0)}
-  .mobile-menu{display:inline-flex}
+  .sidebar{position:sticky;top:0;width:100%;height:auto;min-height:46px;transform:none}
+  .sidebar.open{transform:none}
+  .mobile-menu{display:none}
   .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-kpis,.dashboard-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .topbar{padding:.75rem 1rem}
   .topbar h1{font-size:1.05rem}
-  .demo-chip{font-size:0}
-  .demo-chip::before{content:"Démo";font-size:.69rem}
   .page-heading{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:560px){
+  .sync-status{font-size:0;padding:.5rem}
   .stats-grid{gap:.6rem}
   .stat-card{padding:.85rem}
   .stat-value{font-size:1.5rem}
@@ -194,10 +221,9 @@ td strong{color:var(--green-950)}
   .permission-grid{grid-template-columns:1fr}
   .form-panel .field.full{grid-column:auto}
   .quick-grid{grid-template-columns:1fr 1fr}
-  .welcome-banner{align-items:flex-start;flex-direction:column}
   .content{padding:1rem .75rem}
   .panel{padding:.85rem}
-  .auth-visual{min-height:260px}
+  .auth-visual{min-height:210px}
   .table-wrap{border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -286,12 +312,15 @@ td strong{color:var(--green-950)}
   let db;
   let user = null;
   let baselineDB = null;
+  let syncStatus = "synced";
+  let lastSyncAt = null;
   let activeModule = "dashboard";
   let adminSignupOpen = false;
   let authNotice = "";
   let fieldSequence = 0;
   let toastTimer;
   let lastInvitation = null;
+  let editingStaffPermissionsId = null;
   let remoteWritePending = false;
 
   function emptyDB() {
@@ -464,6 +493,7 @@ td strong{color:var(--green-950)}
     }));
     db = base;
     baselineDB = copyData(base);
+    updateSyncStatus("synced");
     return profilesById;
   }
 
@@ -626,6 +656,23 @@ td strong{color:var(--green-950)}
     toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
   }
 
+  function syncStatusText() {
+    if (syncStatus === "pending") return "Enregistrement dans Supabase…";
+    if (syncStatus === "error") return "Échec de synchronisation";
+    return lastSyncAt
+      ? `Synchronisé à ${lastSyncAt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
+      : "Synchronisé avec Supabase";
+  }
+
+  function updateSyncStatus(status) {
+    syncStatus = status;
+    if (status === "synced") lastSyncAt = new Date();
+    const indicator = document.getElementById("sync-status");
+    if (!indicator) return;
+    indicator.dataset.state = status;
+    indicator.textContent = syncStatusText();
+  }
+
   function randomInviteToken() {
     const bytes = crypto.getRandomValues(new Uint8Array(32));
     return [...bytes].map(byte => byte.toString(16).padStart(2, "0")).join("");
@@ -689,23 +736,24 @@ td strong{color:var(--green-950)}
             <span class="brand-mark">★</span><span>Les Étoiles<small>Portail de gestion scolaire · Abidjan</small></span>
           </a>
           <div class="auth-copy">
-            <span class="auth-kicker">Organisation · Pédagogie · Réussite</span>
-            <h1>L’école bien organisée, chaque jour.</h1>
-            <p>Un espace unique pour piloter la vie scolaire, accompagner les équipes et suivre l’essentiel.</p>
-            <div class="auth-checks"><span>Suivi pédagogique et présences</span><span>Gestion des équipes et des admissions</span><span>Finances, planning et inventaire</span></div>
+            <span class="auth-kicker">ORGANISATION · PÉDAGOGIE · RÉUSSITE</span>
+            <h1>LES ÉTOILES</h1>
+            <p>Bienvenue sur votre plateforme de gestion scolaire, pédagogique et administrative.</p>
+            <div class="auth-caption">Votre établissement · Votre espace sécurisé</div>
           </div>
           <p class="auth-foot">Espace sécurisé du Groupe Scolaire Les Étoiles.</p>
         </section>
         <section class="auth-panel">
           <form class="auth-form" data-form="${formName}">
-            <span class="eyebrow" style="color:var(--orange)">${acceptingInvite ? "Invitation de l’établissement" : creatingAdmin ? "Première configuration" : "Accès réservé à l’équipe"}</span>
-            <h2>${acceptingInvite ? "Activer votre compte" : creatingAdmin ? "Créer le compte administrateur" : "Bienvenue dans Gestion"}</h2>
-            <p>${acceptingInvite ? "Choisissez le mot de passe de votre compte." : creatingAdmin ? "Créez le compte avec l’adresse administrateur autorisée dans Supabase." : "Connectez-vous avec votre adresse et votre mot de passe."}</p>
+            <span class="auth-access-label">ACCÈS SÉCURISÉ</span>
+            <span class="eyebrow">${acceptingInvite ? "Activation de compte" : creatingAdmin ? "Identification de l’établissement" : "Espace réservé à l’équipe"}</span>
+            <h2>${acceptingInvite ? "Activer votre compte" : creatingAdmin ? "Créer le compte administrateur" : "Bienvenue dans votre espace"}</h2>
+            <p>${acceptingInvite ? "Choisissez le mot de passe de votre compte. Le lien d’invitation suffit, aucun courriel de confirmation ne sera demandé." : creatingAdmin ? "Créez le compte avec l’adresse administrateur autorisée dans Supabase. Un courriel de confirmation sera envoyé." : "Connectez-vous à votre espace scolaire avec votre adresse e-mail et votre mot de passe."}</p>
             <p class="form-error" role="alert" aria-live="assertive" tabindex="-1" hidden></p>
             ${acceptingInvite ? `
               <div class="field"><label for="invite-email">Adresse e-mail de l’invitation</label><input id="invite-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
-              <div class="field"><label for="invite-password">Créer un mot de passe (8 caractères minimum)</label><input id="invite-password" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-              <div class="field"><label for="invite-confirm">Confirmer le mot de passe</label><input id="invite-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required></div>
+              <div class="field"><label for="invite-password">Créer un mot de passe (8 caractères minimum)</label><input id="invite-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+              <div class="field"><label for="invite-confirm">Confirmer le mot de passe</label><input id="invite-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
               <button class="btn btn-primary btn-block" type="submit">Activer mon compte <span>→</span></button>
             ` : creatingAdmin ? `
               <div class="field"><label for="admin-name">Nom complet</label><input id="admin-name" name="name" autocomplete="name" required maxlength="120"></div>
@@ -719,9 +767,10 @@ td strong{color:var(--green-950)}
               <div class="field"><label for="login-email">Adresse e-mail</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
               <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
               <button class="btn btn-primary btn-block" type="submit">Se connecter <span>→</span></button>
-              <button class="btn btn-soft btn-block" type="button" data-action="admin-signup">Créer le compte administrateur</button>
+              <div class="auth-divider"><span>Première configuration</span></div>
+              <button class="auth-switch" type="button" data-action="admin-signup">Créer le compte administrateur</button>
             `}
-            <p class="auth-footnote">Les sessions sont gardées en mémoire uniquement : une actualisation de la page nécessitera une nouvelle connexion.</p>
+            <p class="auth-footnote">Votre session reste active sur cet appareil. Déconnectez-vous après usage sur un appareil partagé.</p>
           </form>
         </section>
       </div>`;
@@ -748,7 +797,7 @@ td strong{color:var(--green-950)}
           <a class="brand" href="${PUBLIC_SITE_URL}"><span class="brand-mark">★</span><span>Les Étoiles<small>Gestion scolaire</small></span></a>
           <nav class="side-nav" aria-label="Navigation principale">${moduleNav()}</nav>
           <div class="sidebar-bottom">
-            <div class="profile-mini"><span class="avatar">${escapeHtml(initials(user.nom))}</span><span><strong>${escapeHtml(user.nom)}</strong><small>${escapeHtml(roleLabels[user.role] || user.role)}</small></span></div>
+            <div class="profile-mini" title="${escapeHtml(user.nom)} · ${escapeHtml(roleLabels[user.role] || user.role)}" aria-label="Connecté : ${escapeHtml(user.nom)}, ${escapeHtml(roleLabels[user.role] || user.role)}"><span class="avatar">${escapeHtml(initials(user.nom))}</span><span><strong>${escapeHtml(user.nom)}</strong><small>${escapeHtml(roleLabels[user.role] || user.role)}</small></span></div>
             <button type="button" class="btn logout-btn" data-action="logout">↪ Se déconnecter</button>
           </div>
         </aside>
@@ -758,7 +807,7 @@ td strong{color:var(--green-950)}
               <button type="button" class="btn btn-soft mobile-menu" data-action="menu" aria-label="Ouvrir la navigation">☰</button>
               <div><h1>${escapeHtml(module?.[2] || "Gestion")}</h1><p>${escapeHtml(db.config.ecole || "Groupe Scolaire Les Étoiles")} · ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div>
             </div>
-            <div class="topbar-right"><span class="demo-chip">Données Supabase</span><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">↗ Site public</a></div>
+            <div class="topbar-right"><span class="sync-status" id="sync-status" data-state="${syncStatus}" role="status" aria-live="polite">${escapeHtml(syncStatusText())}</span><a class="btn btn-soft" href="${PUBLIC_SITE_URL}">↗ Site public</a></div>
           </header>
           <main class="content">${renderModule()}</main>
         </section>
@@ -820,6 +869,7 @@ td strong{color:var(--green-950)}
   function renderDashboard() {
     const todayAbsences = db.absences.filter(item => item.date === today).length;
     const pendingAdmissions = db.preinscriptions.filter(item => item.statut !== "Acceptée" && item.statut !== "Refusée").length;
+    const unexcusedAbsences = db.absences.filter(item => !item.justifiee).length;
     const paid = db.paiements.reduce((sum, item) => sum + Number(item.montant || 0), 0);
     const due = db.depenses.reduce((sum, item) => sum + Number(item.montant || 0), 0);
     const recent = [...db.actualites].slice(0, 4).map(item => `<div class="timeline-item"><span class="timeline-dot"></span><div><strong>${escapeHtml(item.titre)}</strong><small>${dateLabel(item.date)} · ${escapeHtml(item.resume)}</small></div></div>`).join("") || `<div class="empty-state">Publiez une première information pour la communauté scolaire.</div>`;
@@ -828,21 +878,36 @@ td strong{color:var(--green-950)}
       ["assiduite", "◷", "Noter une absence"], ["finances", "◈", "Enregistrer un paiement"],
       ["admissions", "↗", "Traiter les admissions"], ["personnel", "♧", "Créer un compte équipe"]
     ].filter(item => canAccess(item[0]) && canEdit(item[0])).map(item => `<button class="quick-action" data-nav="${item[0]}"><span>${item[1]}</span>${item[2]}</button>`).join("");
+    const miniStats = [
+      ["Admissions en attente", pendingAdmissions],
+      ["Absences à justifier", unexcusedAbsences],
+      ["Absences aujourd’hui", todayAbsences],
+      ["Notes saisies", db.notes.length],
+      ["Matériels suivis", db.materiel.length]
+    ].map(([label, value]) => `<div class="mini-stat"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
+    const priorities = [
+      { count: pendingAdmissions, module: "admissions", label: "dossier(s) d’admission à examiner" },
+      { count: unexcusedAbsences, module: "assiduite", label: "absence(s) à justifier" }
+    ].filter(item => item.count > 0 && canAccess(item.module)).map(item =>
+      `<div class="list-item"><span>${item.count} ${item.label}</span><button type="button" class="btn btn-soft" data-nav="${item.module}">Ouvrir</button></div>`
+    ).join("") || `<div class="empty-state">Aucune action urgente pour le moment.</div>`;
     return `
-      <div class="welcome-banner"><div><span class="eyebrow">Bonjour ${escapeHtml(user.nom.split(" ")[0])} · ${escapeHtml(roleLabels[user.role] || "")}</span><h2>Une école bien organisée, c’est une équipe qui avance.</h2><p>Voici les repères clés de votre établissement pour la journée.</p></div><a class="btn btn-orange" href="${PUBLIC_SITE_URL}">Voir le site public ↗</a></div>
-      <div class="stats-grid">
+      <div class="dashboard-heading"><div><span class="eyebrow">ESPACE DE GESTION</span><h2>Vue d’ensemble</h2><p>Bonjour ${escapeHtml(user.nom.split(" ")[0])} · ${escapeHtml(roleLabels[user.role] || "")} — les repères de votre établissement.</p></div></div>
+      <div class="stats-grid dashboard-kpis">
         ${cardStat("Élèves inscrits", db.eleves.length, "♙", `${db.classes.length} classes configurées`)}
-        ${cardStat("Membres de l’équipe", activeAccounts().length, "♧", "Comptes actifs dans le portail")}
-        ${cardStat("Absences aujourd’hui", todayAbsences, "◷", `${db.absences.length} enregistrement(s) au total`)}
-        ${cardStat("Admissions en attente", pendingAdmissions, "↗", "Dossiers à examiner")}
+        ${cardStat("Paiements reçus", money(paid), "◈", "Encaissements enregistrés")}
+        ${cardStat("Dépenses", money(due), "−", "Dépenses enregistrées")}
+        ${cardStat("Solde net", money(paid - due), "＝", "Encaissements moins dépenses")}
+        ${cardStat("Équipe active", activeAccounts().length, "♧", "Comptes actifs du portail")}
       </div>
+      <div class="dashboard-mini">${miniStats}</div>
+      <div class="dashboard-actions">${panel("Actions utiles", `<div class="quick-grid">${quick || `<p class="empty-state">Aucun raccourci disponible pour ce profil.</p>`}</div>`, "Accès direct aux tâches courantes")}</div>
       <div class="dashboard-grid">
-        ${panel("Raccourcis", `<div class="quick-grid">${quick || `<p class="empty-state">Aucun raccourci disponible pour ce profil.</p>`}</div>`, "Les tâches courantes de la vie scolaire")}
-        ${panel("Vie de l’établissement", `<div class="timeline">${recent}</div>`, "Actualités récentes")}
+        ${panel("Activité récente", `<div class="timeline">${recent}</div>`, "Actualités de l’établissement")}
+        ${panel("À traiter", priorities, "Admissions et suivi de présence")}
       </div>
-      <div style="height:1rem"></div>
-      <div class="dashboard-grid">
-        ${panel("Point financier", `<div class="list-item"><span>Encaissements enregistrés</span><strong class="amount-positive">${money(paid)}</strong></div><div class="list-item"><span>Dépenses enregistrées</span><strong class="amount-negative">${money(due)}</strong></div><div class="list-item"><span>Solde de la période</span><strong>${money(paid - due)}</strong></div>`, "Totaux indicatifs à partir des mouvements saisis")}
+      <div class="dashboard-grid dashboard-secondary">
+        ${panel("Résumé financier", `<div class="list-item"><span>Encaissements enregistrés</span><strong class="amount-positive">${money(paid)}</strong></div><div class="list-item"><span>Dépenses enregistrées</span><strong class="amount-negative">${money(due)}</strong></div><div class="list-item"><span>Solde net enregistré</span><strong>${money(paid - due)}</strong></div>`, "Totaux indicatifs à partir des mouvements saisis")}
         ${panel("Données de l’établissement", `<div class="warning-banner" style="margin:0">Les informations affichées sont lues dans Supabase. Vérifiez régulièrement les sauvegardes et les règles d’accès du projet.</div>`)}
       </div>`;
   }
@@ -870,9 +935,21 @@ td strong{color:var(--green-950)}
         <td>${escapeHtml(roleLabels[account.role] || account.role)}</td>
         <td>${account.role === "direction" ? `<span class="badge orange">Tous les modules</span>` : `<div class="permission-summary">${escapeHtml(access.join(", ") || "Vue d’ensemble uniquement")}</div>`}</td>
         <td><span class="badge ${account.actif === false ? "gray" : ""}">${account.actif === false ? "Suspendu" : "Actif"}</span></td>
-        <td>${account.role === "direction" ? `<span class="badge orange">Propriétaire</span>` : `<div class="table-actions"><button class="btn btn-soft" type="button" data-action="account-toggle" data-id="${escapeHtml(account.id)}">${account.actif === false ? "Réactiver" : "Suspendre"}</button></div>`}</td>
+        <td>${account.role === "direction" ? `<span class="badge orange">Propriétaire</span>` : `<div class="table-actions"><button class="btn btn-soft" type="button" data-action="staff-permissions" data-id="${escapeHtml(account.id)}">Gérer les accès</button><button class="btn btn-soft" type="button" data-action="account-toggle" data-id="${escapeHtml(account.id)}">${account.actif === false ? "Réactiver" : "Suspendre"}</button></div>`}</td>
       </tr>`;
     }).join("");
+    const editingAccount = db.gestionComptes.find(account =>
+      String(account.id) === String(editingStaffPermissionsId) && account.role !== "direction"
+    );
+    const permissionEditor = user.role === "direction" && editingAccount
+      ? `<section class="panel form-panel">
+          <div class="panel-heading"><div><h3>Accès de ${escapeHtml(editingAccount.nom)}</h3><p>${escapeHtml(roleLabels[editingAccount.role] || editingAccount.role)}</p></div><button class="btn btn-soft" type="button" data-action="staff-permissions-cancel">Annuler</button></div>
+          <form data-form="staff-permissions-update" data-profile-id="${escapeHtml(editingAccount.id)}">
+            <fieldset class="field full permission-field">${staffPermissionOptions(editingAccount.role, modulesForAccount(editingAccount).filter(key => key !== "dashboard"))}</fieldset>
+            <button class="btn btn-primary" type="submit">Enregistrer les accès</button>
+          </form>
+        </section>`
+      : "";
     const pendingInvites = db.invitations.filter(invite =>
       !invite.accepted && new Date(invite.expiresAt).getTime() > Date.now()
     );
@@ -883,7 +960,8 @@ td strong{color:var(--green-950)}
     return `${pageHeading("Équipe & comptes d’accès", "Créez un accès individuel pour chaque membre. Évitez les comptes partagés.", `<span class="badge">${activeAccounts().length} accès actifs</span>`)}
       ${user.role === "direction" ? formPanel("Inviter un membre", `${formField("Nom complet", "name")}${formField("Adresse e-mail", "email", { type: "email" })}${formField("Fonction", "role", { select: true, staffRole: true, options: Object.entries(roleLabels).filter(([role]) => role !== "direction").map(([value,label]) => ({ value, label })) })}<fieldset class="field full permission-field" data-staff-permissions>${staffPermissionOptions("secretariat")}</fieldset><p class="permission-help">Un lien d’activation sécurisé sera créé. Le membre choisira son mot de passe dans Supabase.</p>`, "staff-create", "Créer l’invitation") : `<div class="warning-banner">Seule la direction peut inviter ou suspendre des comptes de l’équipe.</div>`}
       ${invitationLink}
-      ${panel("Comptes de l’établissement", table(["Membre", "Fonction", "Parties accessibles", "État", "Actions"], rows, "Aucun compte à afficher."), "Les comptes et autorisations sont gérés dans Supabase.")}
+      ${permissionEditor}
+      ${panel("Comptes de l’établissement", table(["Membre", "Fonction", "Parties accessibles", "État", "Actions"], rows, "Aucun compte à afficher."), "La direction peut personnaliser les parties accessibles à chaque membre.")}
       ${panel("Invitations en attente", table(["Adresse e-mail", "Fonction", "Expire le", "État"], inviteRows, "Aucune invitation en attente."), `${pendingInvites.length} invitation(s) en attente`)}`;
   }
 
@@ -893,7 +971,7 @@ td strong{color:var(--green-950)}
     const allowedForRole = new Set(permissions[role] || []);
     const choices = modules.filter(item => allowedForRole.has(item[0]) && !restricted.has(item[0]));
     return `<legend>Parties que ce compte pourra consulter</legend>
-      <p class="permission-help">La vue d’ensemble reste toujours disponible. Les droits de modification restent liés à la fonction.</p>
+      <p class="permission-help">La vue d’ensemble reste toujours disponible. Le rôle limite les parties proposées et les droits de modification.</p>
       <div class="permission-grid">${choices.map(item => `<label class="permission-option">
         <input type="checkbox" name="modules" value="${item[0]}" ${selectedKeys.has(item[0]) ? "checked" : ""}>
         <span><strong>${escapeHtml(item[2])}</strong><small>${escapeHtml(item[3])}</small></span>
@@ -1011,12 +1089,14 @@ td strong{color:var(--green-950)}
       return;
     }
     remoteWritePending = true;
+    updateSyncStatus("pending");
     const previous = baselineDB ? copyData(baselineDB) : null;
     void (async () => {
       try {
         if (!previous) throw new Error("Aucune base distante n’est chargée.");
         await persistRemoteChanges(previous, db);
         baselineDB = copyData(db);
+        updateSyncStatus("synced");
         renderApp();
         notify(message);
       } catch (error) {
@@ -1028,6 +1108,7 @@ td strong{color:var(--green-950)}
           db = previous || emptyDB();
           baselineDB = previous;
         }
+        updateSyncStatus("error");
         renderApp();
         notify(`Modification non enregistrée : ${readableError(error, "Erreur Supabase.")}`, true);
       } finally {
@@ -1130,6 +1211,7 @@ td strong{color:var(--green-950)}
         if (password !== fieldValue(form, "confirm")) throw new Error("Les deux mots de passe ne correspondent pas.");
         remoteWritePending = true;
         directWrite = true;
+        updateSyncStatus("pending");
         const { data, error } = await client.auth.signUp({
           email,
           password,
@@ -1141,6 +1223,7 @@ td strong{color:var(--green-950)}
         if (error) throw error;
         if (!data.user) throw new Error("Supabase n’a pas confirmé la création du compte.");
         if (!data.session) {
+          updateSyncStatus("synced");
           adminSignupOpen = false;
           authNotice = "Compte créé. Confirmez votre adresse e-mail avant de vous connecter.";
           renderApp();
@@ -1174,23 +1257,18 @@ td strong{color:var(--green-950)}
         const password = fieldValue(form, "password");
         if (!inviteToken) throw new Error("Le lien d’invitation est invalide ou incomplet.");
         if (password !== fieldValue(form, "confirm")) throw new Error("Les deux mots de passe ne correspondent pas.");
-        const { data, error } = await client.auth.signUp({
+        const registration = await window.completeSchoolAccountRegistration({
+          type: "staff",
+          token: inviteToken,
           email,
-          password,
-          options: {
-            data: { account_type: "staff", invite_token: inviteToken },
-            emailRedirectTo: `${location.origin}${location.pathname}`
-          }
+          password
+        });
+        const { data, error } = await client.auth.signInWithPassword({
+          email: registration.email,
+          password
         });
         if (error) throw error;
-        if (!data.session || !data.user) {
-          const confirmation = document.createElement("p");
-          confirmation.className = "notice";
-          confirmation.setAttribute("role", "status");
-          confirmation.textContent = "Le compte a été préparé. Consultez le courriel de confirmation avant de vous connecter.";
-          form.prepend(confirmation);
-          return;
-        }
+        if (!data.session || !data.user) throw new Error("Le compte a été créé, mais la connexion n’a pas abouti. Connectez-vous avec votre adresse et votre mot de passe.");
         const profile = await supabaseData(client.from("profiles")
           .select("id,full_name,role,is_active")
           .eq("id", data.user.id)
@@ -1241,6 +1319,7 @@ td strong{color:var(--green-950)}
         const token = randomInviteToken();
         remoteWritePending = true;
         directWrite = true;
+        updateSyncStatus("pending");
         const createdInvites = await supabaseData(requireSupabaseClient().rpc("create_staff_invite", {
           target_full_name: name,
           target_email: email,
@@ -1256,9 +1335,43 @@ td strong{color:var(--green-950)}
           modules: invitation.module_keys || [], expiresAt: invitation.expires_at, accepted: false
         });
         baselineDB = copyData(db);
+        updateSyncStatus("synced");
         activeModule = "personnel";
         renderApp();
         notify("Invitation enregistrée dans Supabase. Transmettez le lien au membre.");
+        return;
+      }
+      if (kind === "staff-permissions-update") {
+        if (user.role !== "direction") throw new Error("Seule la direction peut modifier les accès des membres.");
+        const profileId = form.dataset.profileId;
+        const account = accountById(profileId);
+        if (!account || account.role === "direction") throw new Error("Ce compte ne peut pas être modifié.");
+        const restricted = new Set(["dashboard", "personnel", "sauvegarde"]);
+        const allowedModules = (permissions[account.role] || []).filter(module => !restricted.has(module));
+        const selectedModules = [...new Set(new FormData(form).getAll("modules").map(String))];
+        if (selectedModules.some(module => !allowedModules.includes(module))) {
+          throw new Error("La sélection contient une partie non autorisée pour cette fonction.");
+        }
+        const selected = new Set(selectedModules);
+        const permissionRows = allowedModules.map(module => ({
+          profile_id: account.id,
+          module_key: module,
+          can_view: selected.has(module),
+          granted_by: user.id
+        }));
+        remoteWritePending = true;
+        directWrite = true;
+        updateSyncStatus("pending");
+        await supabaseData(requireSupabaseClient()
+          .from("profile_module_permissions")
+          .upsert(permissionRows, { onConflict: "profile_id,module_key" }));
+        account.modules = selectedModules;
+        baselineDB = copyData(db);
+        editingStaffPermissionsId = null;
+        updateSyncStatus("synced");
+        activeModule = "personnel";
+        renderApp();
+        notify("Accès mis à jour. Le membre devra actualiser sa page pour voir les changements.");
         return;
       }
       if (kind === "student-create") {
@@ -1267,6 +1380,7 @@ td strong{color:var(--green-950)}
         const token = randomInviteToken();
         remoteWritePending = true;
         directWrite = true;
+        updateSyncStatus("pending");
         const created = await supabaseData(requireSupabaseClient().rpc("create_student_with_invite", {
           target_matricule: nextStudentNumber(),
           target_last_name: fieldValue(form, "nom"),
@@ -1288,6 +1402,7 @@ td strong{color:var(--green-950)}
           parent: fieldValue(form, "parent"), tel: fieldValue(form, "tel")
         });
         baselineDB = copyData(db);
+        updateSyncStatus("synced");
         activeModule = "eleves";
         renderApp();
         notify(`Dossier ${created[0].matricule} créé dans Supabase. Transmettez le lien d’activation à l’élève.`);
@@ -1360,6 +1475,7 @@ td strong{color:var(--green-950)}
         saveAndRender("Les paramètres ont été enregistrés.");
       }
     } catch (error) {
+      if (directWrite) updateSyncStatus("error");
       if (loginAuthenticated && loginClient) {
         user = null;
         try {
@@ -1371,7 +1487,10 @@ td strong{color:var(--green-950)}
       }
       setError(form, readableError(error, "Une erreur empêche d’enregistrer cette action."));
     } finally {
-      if (directWrite) remoteWritePending = false;
+      if (directWrite) {
+        remoteWritePending = false;
+        if (syncStatus === "pending") updateSyncStatus("synced");
+      }
       if (submitButton && submitButton.isConnected) {
         submitButton.disabled = false;
         submitButton.removeAttribute("aria-busy");
@@ -1428,6 +1547,16 @@ td strong{color:var(--green-950)}
       void logout();
     } else if (action === "menu") {
       document.getElementById("sidebar")?.classList.toggle("open");
+    } else if (action === "staff-permissions") {
+      if (user.role !== "direction") return notify("Seule la direction peut modifier les accès des membres.", true);
+      const account = accountById(id);
+      if (!account || account.role === "direction") return;
+      editingStaffPermissionsId = account.id;
+      activeModule = "personnel";
+      renderApp();
+    } else if (action === "staff-permissions-cancel") {
+      editingStaffPermissionsId = null;
+      renderApp();
     } else if (action === "export-students") {
       if (!canEdit("eleves")) return notify("Votre profil ne peut pas exporter ces dossiers.", true);
       exportStudents();
@@ -1518,6 +1647,7 @@ td strong{color:var(--green-950)}
     if (nav) {
       const target = nav.dataset.nav;
       if (!canAccess(target)) return;
+      if (target !== "personnel") editingStaffPermissionsId = null;
       activeModule = target;
       renderApp();
       return;
